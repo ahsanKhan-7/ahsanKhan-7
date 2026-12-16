@@ -3,11 +3,11 @@
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" width="100%" alt="About me: building agentic workflows with LangGraph and MCP; shipped hiring-agent: human-in-the-loop resume screening; shipped xoro-ai: transcripts, summaries and RAG chat; shipped semantic search inside videos; ML with scikit-learn, XGBoost and SHAP"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" width="100%" alt="About me: building agentic workflows with LangGraph and MCP; shipped hiring-agent: human-in-the-loop resume screening; shipped xoro-ai: transcripts, summaries and RAG chat; shipped Brain MRI Assistant: FastAPI + ONNX, live on Vercel; shipped semantic search inside videos; ML with scikit-learn, XGBoost and SHAP"></picture>
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg"><img src="profile/cards/stack-light.svg" width="100%" alt="Stack: Python, LangGraph, LangChain, MCP, FastAPI, Flask, Docker, SQLite, Actions, pytest, sklearn, XGBoost, Gemini, Mistral, Streamlit, ChromaDB"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg"><img src="profile/cards/stack-light.svg" width="100%" alt="Stack: Python, FastAPI, LangGraph, LangChain, MCP, Gemini, Mistral, ChromaDB, PyTorch, SBERT, Whisper, ONNX, sklearn, XGBoost, SHAP, NumPy, pandas, Streamlit, Flask, SQLite, Pydantic, pytest, Docker, Actions"></picture>
 </p>
 
 <p align="center">
@@ -17,6 +17,14 @@
 
 <p align="center">
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="Contributions and streak"></picture>
+</p>
+
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/city-dark.svg"><img src="profile/cards/city-light.svg" width="100%" alt="3D city of contributions over the last year"></picture>
+</p>
+
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/fish-dark.svg"><img src="profile/cards/fish-light.svg" width="100%" alt="A fish eating the empty days of the contribution graph"></picture>
 </p>
 
 <p align="center">
@@ -31,6 +39,10 @@
 <p align="center">
 <a href="https://github.com/ahsanKhan-7/-AI-Resume-Intelligence-Candidate-Ranking-Platform"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-ai-resume-intelligence-dark.svg"><img src="profile/cards/project-ai-resume-intelligence-light.svg" width="49%" alt="AI Resume Intelligence: Ranks resumes against a job description and shows missing skills"></picture></a>
 <a href="https://github.com/ahsanKhan-7/ai-semantic-video-search"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-ai-semantic-video-search-dark.svg"><img src="profile/cards/project-ai-semantic-video-search-light.svg" width="49%" alt="ai-semantic-video-search: Search inside a video in natural language and jump to the moment"></picture></a>
+</p>
+
+<p align="center">
+<a href="https://github.com/ahsanKhan-7/Brain-tumor"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-brain-mri-assistant-dark.svg"><img src="profile/cards/project-brain-mri-assistant-light.svg" width="49%" alt="Brain MRI Assistant: Classifies brain MRI images with a heatmap and a plain-language report. Live demo"></picture></a>
 </p>
 
 <p align="center">

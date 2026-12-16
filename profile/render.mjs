@@ -17,8 +17,8 @@ function sample() {
 const data = real ? JSON.parse(fs.readFileSync(dataUrl)) : sample();
 
 const themes = {
-  light: { card: '#FBF3EC', border: '#EAD3CC', text: '#1E0B0C', sub: '#7A5E5A', sq: ['#F1E2DD', '#F7C6BF', '#F08A80', '#E1141A', '#9A0B10'] },
-  dark: { card: '#140A0B', border: '#2E1A1C', text: '#FBF3EC', sub: '#A98F8B', sq: ['#24100F', '#5A0D12', '#9A1218', '#E1141A', '#FF5A5E'] },
+  light: { card: '#F4FAF4', border: '#D0E4D2', text: '#0B1F10', sub: '#57705C', sq: ['#E3EFE3', '#ACEEBB', '#4AC26B', '#2DA44E', '#116329'] },
+  dark: { card: '#0A110C', border: '#1C2E20', text: '#EAF5EC', sub: '#8BA391', sq: ['#12251A', '#0E4429', '#006D32', '#26A641', '#39D353'] },
 };
 const fontFile = fs.readFileSync(new URL('node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2', root));
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -79,8 +79,8 @@ async function header(t, dark) {
   const c = new Card(1280, 420, t, 14);
   const { data: px } = await sharp(new URL('avatar.png', here).pathname).resize(40, 40).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
   const shades = dark
-    ? ['#3A0B0E', '#5A0D12', '#7A1015', '#9A1218', '#E1141A', '#FF5A5E', '#FFA0A2']
-    : ['#4A0508', '#6E080C', '#9A0B10', '#E1141A', '#EB5A55', '#F08A80', '#F7C6BF'];
+    ? ['#0B3A1E', '#0E4429', '#006D32', '#1A8C38', '#26A641', '#39D353', '#9BE9A8']
+    : ['#052E12', '#0A4A1E', '#116329', '#2DA44E', '#4AC26B', '#6FDD8B', '#ACEEBB'];
   const lum = [];
   for (let i = 0; i < 1600; i++) if (px[i * 4 + 3] > 110) lum.push(0.299 * px[i * 4] + 0.587 * px[i * 4 + 1] + 0.114 * px[i * 4 + 2]);
   const sorted = [...lum].sort((a, b) => a - b);
@@ -129,7 +129,7 @@ async function about(t) {
 const dark = t => t === themes.dark;
 
 async function stack(t) {
-  const list = cfg.stack.slice(0, 16), rows = Math.ceil(list.length / 8), c = new Card(1280, 90 + rows * 156, t);
+  const list = cfg.stack.slice(0, 32), rows = Math.ceil(list.length / 8), c = new Card(1280, 90 + rows * 156, t);
   c.text(40, 54, '$ ls ./stack', 26, t.sub);
   list.forEach((s, i) => {
     const x = 40 + (i % 8) * 151, y = 84 + Math.floor(i / 8) * 156;
@@ -207,6 +207,65 @@ async function streak(t) {
   return c.svg(true);
 }
 
+function shade(hex, k) {
+  const n = parseInt(hex.slice(1), 16);
+  return '#' + [16, 8, 0].map(b => Math.round(((n >> b) & 255) * k).toString(16).padStart(2, '0')).join('');
+}
+async function city(t) {
+  const c = new Card(1280, 600, t, 14), days = data.days;
+  c.text(40, 54, '$ contributions --3d', 26, t.sub);
+  const off = days.length ? new Date(days[0].date + 'T00:00:00Z').getUTCDay() : 0;
+  const max = Math.max(1, ...days.map(d => d.contributionCount));
+  const A = 17.2, B = 6.6, C = 17.2, D = 9.4, ox = 175, oy = 185;
+  const cells = days.map((d, i) => { const p = i + off; return { n: d.contributionCount, w: Math.floor(p / 7), r: p % 7 }; });
+  cells.sort((a, b) => (a.w * B + a.r * D) - (b.w * B + b.r * D));
+  for (const q of cells) {
+    const x = ox + q.w * A - q.r * C, y = oy + q.w * B + q.r * D, k = 0.86;
+    const lv = q.n ? Math.min(4, Math.ceil(q.n / max * 4)) : 0;
+    const h = q.n ? 16 + Math.sqrt(q.n / max) * 125 : 3;
+    const col = t.sq[lv];
+    const a = [x, y], b = [x + A * k, y + B * k], e = [x + (A - C) * k, y + (B + D) * k], g = [x - C * k, y + D * k];
+    const P = (pts, up) => pts.map(([px, py], j) => `${f(px)},${f(py - up[j])}`).join(' ');
+    const poly = `<polygon points="${P([g, e, e, g], [h, h, 0, 0])}" fill="${shade(col, 0.72)}"/><polygon points="${P([e, b, b, e], [h, h, 0, 0])}" fill="${shade(col, 0.52)}"/><polygon points="${P([a, b, e, g], [h, h, h, h])}" fill="${col}"/>`;
+    if (!q.n) { c.add(poly); continue; }
+    const key = 'g' + Math.min(40, q.w);
+    if (!c.anims.has(key)) {
+      const s0 = f(2 + Math.min(40, q.w) * 0.55);
+      c.anims.set(key, `@keyframes ${key}{0%,${s0}%{transform:scaleY(.02)}${f(s0 + 6)}%,92%{transform:none}97%,100%{transform:scaleY(.02)}}.${key}{animation:${key} 14s infinite;transform-box:fill-box;transform-origin:50% 100%}`);
+    }
+    c.add(`<g class="${key}">${poly}</g>`);
+  }
+  const best = days.reduce((m, d) => d.contributionCount > m ? d.contributionCount : m, 0);
+  const rows = [[data.total, 'contributions'], [days.filter(d => d.contributionCount).length, 'active days'], [best, 'best day']];
+  rows.forEach(([v, l], i) => { c.text(60, 452 + i * 48, String(v), 34, t.sq[3], 'font-weight="500"'); c.text(150, 450 + i * 48, l, 19, t.sub); });
+  c.text(1240, 112, 'one building = one day', 19, t.sub, 'text-anchor="end"');
+  c.text(1240, 140, 'taller = more work', 19, t.sub, 'text-anchor="end"');
+  return c.svg(true);
+}
+async function fish(t) {
+  const c = new Card(1280, 330, t), days = data.days, T = 42, S = 22.4, x0 = 47, y0 = 100;
+  c.text(40, 54, '$ fish --eat empty-days', 26, t.sub);
+  const off = days.length ? new Date(days[0].date + 'T00:00:00Z').getUTCDay() : 0;
+  const W = Math.ceil((days.length + off) / 7), span = 0.94 / 7;
+  days.forEach((d, i) => {
+    const p = i + off, w = Math.floor(p / 7), r = p % 7, x = x0 + w * S, y = y0 + r * S;
+    if (d.contributionCount) { c.sq(x, y, 18, t.sq[3]); return; }
+    c.sq(x, y, 18, t.sq[0]);
+    const u = (r + (r % 2 ? 1 - w / W : w / W)) * span;
+    const b = Math.round(u * 300), key = 'e' + b, at = f(b / 3);
+    if (!c.anims.has(key)) c.anims.set(key, `@keyframes ${key}{0%,${at}%{opacity:1}${f(at + 0.3)}%,97%{opacity:0}99%,100%{opacity:1}}.${key}{animation:${key} ${T}s linear infinite}`);
+    c.add(`<circle class="${key}" cx="${f(x + 9)}" cy="${f(y + 9)}" r="4.2" fill="${t.sq[2]}"/>`);
+  });
+  let kf = '';
+  for (let r = 0; r < 7; r++) {
+    const L = x0 + 9, R = x0 + (W - 1) * S + 9, [a, b] = r % 2 ? [R, L] : [L, R], dir = r % 2 ? -1 : 1, y = y0 + r * S + 9;
+    kf += `${f(r * span * 100 + (r ? 0.05 : 0))}%{transform:translate(${f(a)}px,${f(y)}px) scaleX(${dir})}${f((r + 1) * span * 100 - 0.05)}%{transform:translate(${f(b)}px,${f(y)}px) scaleX(${dir})}`;
+  }
+  c.anims.set('fish', `@keyframes fish{${kf}96%,100%{transform:translate(${x0 + 9}px,${y0 + 9}px) scaleX(1)}}.fish{animation:fish ${T}s linear infinite}@keyframes tail{50%{transform:scaleY(.6)}}.tail{animation:tail .5s infinite;transform-box:fill-box;transform-origin:right center}`);
+  c.add(`<g class="fish" transform="translate(${x0 + 9} ${y0 + 9})"><path class="tail" d="M-16 0L-32 -14L-28 0L-32 14Z" fill="#F0883E"/><ellipse rx="20" ry="12.5" fill="#FFA657"/><path d="M-4 -12Q3 -22 10 -10Z" fill="#F0883E"/><circle cx="10" cy="-3" r="3.6" fill="#fff"/><circle cx="11" cy="-3" r="2" fill="#111"/><path d="M14 5Q17 7 20 3" stroke="#8a3b06" stroke-width="1.6" fill="none"/></g>`);
+  c.text(40, 302, 'empty days are food. commit days survive.', 18, t.sub);
+  return c.svg(true);
+}
 function wrap(s, n) {
   const out = [''];
   for (const w of s.split(' ')) { if ((out.at(-1) + ' ' + w).trim().length > n) out.push(w); else out[out.length - 1] = (out.at(-1) + ' ' + w).trim(); }
@@ -250,7 +309,7 @@ const out = new URL('cards/', here);
 fs.mkdirSync(out, { recursive: true });
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const cards = {
-  header, about, stack, stats, languages, streak, 'projects-head': projectsHead, footer,
+  header, about, stack, stats, languages, streak, city, fish, 'projects-head': projectsHead, footer,
   ...Object.fromEntries(cfg.projects.map(p => [`project-${slug(p.name)}`, t => project(t, p)])),
   ...Object.fromEntries(cfg.links.map(l => [`link-${slug(l.label)}`, t => link(t, l)])),
 };
@@ -267,8 +326,10 @@ const md = [
   pic('stack', 'Stack: ' + cfg.stack.map(s => s.name).join(', '), '100%'),
   pic('stats', 'GitHub stats', '49%') + '\n' + pic('languages', 'Most used languages', '49%'),
   pic('streak', 'Contributions and streak', '100%'),
+  pic('city', '3D city of contributions over the last year', '100%'),
+  pic('fish', 'A fish eating the empty days of the contribution graph', '100%'),
   pic('projects-head', 'Projects', '100%'),
-  P.slice(0, 2).join('\n'), P.slice(2, 4).join('\n'),
+  ...P.reduce((r, x, i) => (i % 2 ? r[r.length - 1] += '\n' + x : r.push(x), r), []),
   cfg.links.map(l => linked(l.url, pic(`link-${slug(l.label)}`, l.label, '23%'))).join('\n'),
   pic('footer', 'git push origin main. Everything up-to-date', '100%'),
 ].map(x => `<p align="center">\n${x}\n</p>`).join('\n\n');
