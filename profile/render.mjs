@@ -16,19 +16,23 @@ function sample() {
 }
 const data = real ? JSON.parse(fs.readFileSync(dataUrl)) : sample();
 
+const PAL = ['#123458', '#3E8E7E', '#EEEEEE', '#15370D', '#853953'];
 const themes = {
-  light: { card: '#FBFAFF', card2: '#EEF2FF', border: '#DDD6FE', text: '#14112E', sub: '#5B5775', tile: '#FFFFFF', empty: '#E9E7F5', glow: 0.16,
-    acc: ['#65A30D', '#CA8A04', '#EA580C', '#E11D48', '#DB2777', '#9333EA', '#4F46E5', '#0284C7'] },
-  dark: { card: '#070A18', card2: '#0E1030', border: '#272A55', text: '#F3F1FF', sub: '#A19EC2', tile: '#11142E', empty: '#171A38', glow: 0.30,
-    acc: ['#A3E635', '#FACC15', '#FB923C', '#F43F5E', '#EC4899', '#A855F7', '#6366F1', '#38BDF8'] },
+  light: { card: '#EEEEEE', border: '#C9D2D6', text: '#0D1B26', sub: '#4A5A63', tile: 'url(#gl)', empty: '#DDE2E4', blob: 0.34, veil: '#FFFFFF', veilO: 0.34,
+    acc: ['#5C7A00', '#8A6A00', '#853953', '#853953', '#853953', '#123458', '#15370D', '#2C6E61'],
+    stops: PAL.map(c => c === '#EEEEEE' ? '#8E9BA3' : c) },
+  dark: { card: '#080C10', border: '#2B363D', text: '#F5F5F5', sub: '#B9C3C9', tile: 'url(#gl)', empty: '#1B252C', blob: 0.95, veil: '#05080B', veilO: 0.44,
+    acc: ['#D9F94A', '#EEEEEE', '#E3A0BA', '#D37F9F', '#D37F9F', '#8FB8E6', '#8CC47A', '#6FCBB9'],
+    stops: ['#3D72AE', '#3E8E7E', '#EEEEEE', '#4E8F3B', '#B04F70'] },
 };
 function mix(a, b, k) {
   const x = parseInt(a.slice(1), 16), y = parseInt(b.slice(1), 16);
   return '#' + [16, 8, 0].map(s => Math.round(((x >> s) & 255) * (1 - k) + ((y >> s) & 255) * k).toString(16).padStart(2, '0')).join('');
 }
+// Five equal bands, one per palette color, with a short blend between neighbours.
 const rainbow = (t, u) => {
-  const v = Math.max(0, Math.min(0.9999, u)) * (t.acc.length - 1), i = Math.floor(v);
-  return mix(t.acc[i], t.acc[i + 1], v - i);
+  const v = Math.max(0, Math.min(0.9999, u)) * 5, i = Math.floor(v), k = v - i;
+  return i < 4 && k > 0.8 ? mix(t.stops[i], t.stops[i + 1], (k - 0.8) * 5) : t.stops[i];
 };
 const fontFile = fs.readFileSync(new URL('node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2', root));
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -44,7 +48,7 @@ class Card {
       const p = s => f((s / this.dur) * 100), a = p(d), b = p(d + 0.45), c = 92, e = 97;
       const from = { pop: 'opacity:0;transform:scale(.2)', fade: 'opacity:0', drop: 'opacity:0;transform:translateY(-60px)', flip: 'opacity:0;transform:scaleX(0)' }[kind];
       const to = 'opacity:1;transform:none';
-      this.anims.set(key, `@keyframes ${key}{0%,${a}%{${from}}${b}%,100%{${to}}}.${key}{animation:${key} ${this.dur}s 1 both;transform-box:fill-box;transform-origin:center}`);
+      this.anims.set(key, `@keyframes ${key}{0%,${a}%{${from}}${b}%,${c}%{${to}}${e}%,100%{${from}}}.${key}{animation:${key} ${this.dur}s infinite;transform-box:fill-box;transform-origin:center}`);
     }
     return key;
   }
@@ -69,11 +73,17 @@ class Card {
       const b = await subsetFont(fontFile, [...this.chars].join(''), { targetFormat: 'woff2' });
       font = `@font-face{font-family:M;src:url(data:font/woff2;base64,${b.toString('base64')}) format("woff2")}text{font-family:M,monospace}`;
     }
-    const t = this.t, A = t.acc, w = this.w, h = this.h, R = Math.max(w, h) * 0.42;
-    const blob = (id, col) => `<radialGradient id="${id}"><stop offset="0" stop-color="${col}" stop-opacity="${t.glow}"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></radialGradient>`;
-    const bg = `<defs><linearGradient id="bgG" x2="1" y2="1"><stop offset="0" stop-color="${t.card2}"/><stop offset=".55" stop-color="${t.card}"/><stop offset="1" stop-color="${t.card2}"/></linearGradient><linearGradient id="bdG" x2="1" y2="1"><stop offset="0" stop-color="${A[5]}"/><stop offset=".35" stop-color="${A[7]}"/><stop offset=".7" stop-color="${A[0]}"/><stop offset="1" stop-color="${A[4]}"/></linearGradient>${blob('b1', A[5])}${blob('b2', A[7])}${blob('b3', A[4])}<clipPath id="bgC"><rect x="1" y="1" width="${w - 2}" height="${h - 2}" rx="18"/></clipPath></defs><rect x="1" y="1" width="${w - 2}" height="${h - 2}" rx="18" fill="url(#bgG)"/><g clip-path="url(#bgC)"><circle class="bl1" cx="${f(w * 0.12)}" cy="${f(h * 0.05)}" r="${f(R)}" fill="url(#b1)"/><circle class="bl2" cx="${f(w * 0.92)}" cy="${f(h * 0.95)}" r="${f(R)}" fill="url(#b2)"/><circle class="bl1" cx="${f(w * 0.7)}" cy="${f(h * 0.05)}" r="${f(R * 0.65)}" fill="url(#b3)"/></g><rect x="1" y="1" width="${w - 2}" height="${h - 2}" rx="18" fill="none" stroke="url(#bdG)" stroke-opacity=".75" stroke-width="2"/>`;
-    const drift = `@keyframes bl1{50%{transform:translate(${f(w * 0.08)}px,${f(h * 0.14)}px)}}.bl1{animation:bl1 11s ease-in-out infinite}@keyframes bl2{50%{transform:translate(${f(-w * 0.1)}px,${f(-h * 0.12)}px)}}.bl2{animation:bl2 14s ease-in-out infinite}`;
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}"><style>${font}${drift}${[...this.anims.values()].join('')}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>${bg}${this.body.join('')}</svg>`;
+    const t = this.t, w = this.w, h = this.h, dk = t === themes.dark, R = Math.max(w / 3.4, h * 0.75);
+    const pos = [[0.06, 0.2], [0.28, 0.9], [0.5, 0.05], [0.72, 0.95], [0.95, 0.25]];
+    const blobs = PAL.map((col, i) => `<radialGradient id="pb${i}"><stop offset="0" stop-color="${col}" stop-opacity="${col === '#EEEEEE' ? (dk ? 0.26 : 0.9) : t.blob}"/><stop offset=".55" stop-color="${col}" stop-opacity="${col === '#EEEEEE' ? (dk ? 0.1 : 0.5) : f(t.blob * 0.55)}"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></radialGradient>`).join('');
+    const circles = pos.map(([x, y], i) => `<circle class="bl${i}" cx="${f(w * x)}" cy="${f(h * y)}" r="${f(R)}" fill="url(#pb${i})"/>`).join('');
+    const drift = pos.map(([x, y], i) => `@keyframes bl${i}{50%{transform:translate(${f(w * (i % 2 ? -0.09 : 0.09))}px,${f(h * (y > 0.5 ? -0.28 : 0.28))}px)}}.bl${i}{animation:bl${i} ${9 + i * 1.7}s ease-in-out infinite}`).join('')
+      + `@keyframes shine{0%,12%{transform:translateX(${f(-w * 0.6)}px) skewX(-18deg)}55%,100%{transform:translateX(${f(w * 1.5)}px) skewX(-18deg)}}.shine{animation:shine 7.5s ease-in-out infinite}`
+      + `@keyframes neon{50%{opacity:.35}}.neon{animation:neon 2.6s ease-in-out infinite}`;
+    const defs = `<defs>${blobs}<linearGradient id="gl" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="${dk ? 0.2 : 0.78}"/><stop offset=".42" stop-color="#FFFFFF" stop-opacity="${dk ? 0.065 : 0.46}"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="${dk ? 0.12 : 0.62}"/></linearGradient><linearGradient id="rim" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".75"/><stop offset=".35" stop-color="#FFFFFF" stop-opacity=".12"/><stop offset=".7" stop-color="#FFFFFF" stop-opacity=".08"/><stop offset="1" stop-color="#FFFFFF" stop-opacity=".5"/></linearGradient><linearGradient id="top" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="${dk ? 0.17 : 0.55}"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient><linearGradient id="sh"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/><stop offset=".5" stop-color="#FFFFFF" stop-opacity="${dk ? 0.14 : 0.5}"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient><clipPath id="bgC"><rect x="1" y="1" width="${w - 2}" height="${h - 2}" rx="26"/></clipPath></defs>`;
+    const bg = `${defs}<g clip-path="url(#bgC)"><rect width="${w}" height="${h}" fill="${t.card}"/>${circles}<rect width="${w}" height="${h}" fill="${t.veil}" fill-opacity="${t.veilO}"/><rect width="${w}" height="${f(Math.min(90, h * 0.38))}" fill="url(#top)"/></g>`;
+    const front = `<g clip-path="url(#bgC)" pointer-events="none"><rect class="shine" x="0" y="0" width="${f(w * 0.22)}" height="${h}" fill="url(#sh)"/></g><rect x="1.5" y="1.5" width="${w - 3}" height="${h - 3}" rx="25.5" fill="none" stroke="url(#rim)" stroke-width="2"/><rect class="neon" x="${f(w * 0.4)}" y="0" width="${f(w * 0.2)}" height="3.5" rx="1.75" fill="#D9F94A"/>`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}"><style>${font}${drift}${[...this.anims.values()].join('')}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>${bg}${this.body.join('')}${front}</svg>`;
   }
 }
 
@@ -101,7 +111,7 @@ async function header(t, dark) {
     let fill = t.empty;
     if (px[i * 4 + 3] > 110) {
       const v = lum[k++]; let r = sorted.findIndex(q => q >= v) / sorted.length;
-      const hue = rainbow(t, 1 - (x + y) / 78); fill = dark ? (r < 0.6 ? mix('#05060F', hue, 0.18 + r * 1.37) : mix(hue, '#FFFFFF', (r - 0.6) * 1.6)) : (r < 0.6 ? mix('#0B0720', hue, 0.25 + r * 1.25) : mix(hue, '#FFFFFF', (r - 0.6) * 1.9));
+      const hue = t.stops[[4, 0, 1, 3, 4][Math.min(4, Math.floor((x + y) / 16))]]; fill = dark ? (r < 0.6 ? mix('#05060F', hue, 0.18 + r * 1.37) : mix(hue, '#FFFFFF', (r - 0.6) * 1.6)) : (r < 0.6 ? mix('#0B0720', hue, 0.25 + r * 1.25) : mix(hue, '#FFFFFF', (r - 0.6) * 1.9));
     }
     c.sq(40 + x * 9, 30 + y * 9, 7.6, fill, 'pop', (x + y) * 0.03);
   }
@@ -110,9 +120,9 @@ async function header(t, dark) {
   for (let x = 0; x < cols; x++) for (let y = 0; y < rows; y++) {
     const ch = F[name[Math.floor((x - 1) / 6)]], cx = (x - 1) % 6;
     const on = x > 0 && ch && cx < 5 && y > 0 && y < 8 && ch.split(' ')[y - 1][cx] === '1';
-    const noise = mix(t.empty, t.acc[(x * 13 + y * 7 + x * y) % 8], 0.45);
+    const noise = mix(t.empty, t.stops[(x * 13 + y * 7 + x * y) % 5], 0.5);
     c.sq(x0 + x * step, y0 + y * step, step * 0.84, noise);
-    c.sq(x0 + x * step, y0 + y * step, step * 0.84, on ? rainbow(t, x / cols) : t.empty, 'fade', 0.8 + x * 0.07);
+    c.sq(x0 + x * step, y0 + y * step, step * 0.84, on ? t.stops[Math.min(4, Math.floor((x - 1) / 6))] : t.empty, 'fade', 0.8 + x * 0.07);
   }
   const ty = y0 + rows * step + 55;
   c.add(`<g class="${c.anim('fade', 3.6)}">${c.str(x0, ty, cfg.role, 26, t.text)}<rect x="${x0}" y="${ty + 26}" width="14" height="14" rx="3" fill="${t.acc[4]}"/>${c.str(x0 + 26, ty + 39, cfg.location, 22, t.sub)}</g>`);
@@ -126,7 +136,7 @@ async function about(t) {
   const n = cfg.about.length, c = new Card(1280, 130 + n * 58, t);
   c.text(40, 58, '$ git log --graph', 26, t.acc[5]);
   c.add(`<line class="line" x1="56" y1="112" x2="56" y2="${112 + (n - 1) * 58}" stroke="${t.acc[5]}" stroke-width="4" pathLength="1" stroke-dasharray="1"/>`);
-  c.anims.set('line', `@keyframes line{0%,3%{stroke-dashoffset:1}28%,100%{stroke-dashoffset:0}}.line{animation:line 12s 1 both}`);
+  c.anims.set('line', `@keyframes line{0%,3%{stroke-dashoffset:1}28%,92%{stroke-dashoffset:0}97%,100%{stroke-dashoffset:1}}.line{animation:line 12s infinite}`);
   cfg.about.forEach((a, i) => {
     const y = 112 + i * 58;
     let g = `<rect x="44" y="${y - 12}" width="24" height="24" rx="6" fill="${t.acc[[0, 2, 4, 5, 7, 1][i % 6]]}"/>` + c.str(94, y + 8, hash(a.msg), 22, t.acc[[0, 2, 4, 5, 7, 1][i % 6]]);
@@ -144,7 +154,7 @@ async function stack(t) {
   c.text(40, 54, '$ ls ./stack', 26, t.acc[2]);
   list.forEach((s, i) => {
     const x = 40 + (i % 8) * 151, y = 84 + Math.floor(i / 8) * 156;
-    c.add(`<g class="${c.anim('flip', 0.3 + i * 0.17)}"><rect x="${x}" y="${y}" width="141" height="142" rx="18" fill="${t.tile}" fill-opacity=".8" stroke="${t.acc[(i + Math.floor(i / 8) * 2) % 8]}" stroke-opacity=".55"/>${c.icon(s.icon, x + 42, y + 24, 56, t.acc[(i + Math.floor(i / 8) * 2) % 8])}${c.str(x + 70, y + 118, s.name, 18, t.text, 'text-anchor="middle"')}</g>`);
+    c.add(`<g class="${c.anim('flip', 0.3 + i * 0.17)}"><rect x="${x}" y="${y}" width="141" height="142" rx="18" fill="${t.tile}" stroke="${t.acc[(i + Math.floor(i / 8) * 2) % 8]}" stroke-opacity=".55"/>${c.icon(s.icon, x + 42, y + 24, 56, t.acc[(i + Math.floor(i / 8) * 2) % 8])}${c.str(x + 70, y + 118, s.name, 18, t.text, 'text-anchor="middle"')}</g>`);
   });
   return c.svg();
 }
@@ -160,14 +170,14 @@ async function languages(t) {
   const exact = top.map(e => total ? e[1] / total * 100 : 0), pct = exact.map(Math.floor);
   const order = exact.map((v, i) => [v - pct[i], i]).sort((a, b) => b[0] - a[0]);
   for (let j = 0; total && pct.reduce((a, b) => a + b, 0) < 100; j++) pct[order[j % order.length][1]]++;
-  const col = [t.acc[5], t.acc[7], t.acc[0], t.acc[2], t.acc[4]];
+  const col = [t.stops[1], t.stops[4], t.stops[2], t.stops[0], t.stops[3]];
   const cx = 198, cy = 270, r = 122, L = 2 * Math.PI * r;
   let at = 0, k = 0;
   c.add(`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${t.empty}" stroke-width="46"/>`);
   top.forEach(([name], i) => {
     if (!pct[i]) return;
     const len = L * exact[i] / 100, key = 'dn' + i, s0 = 3 + k * 4;
-    c.anims.set(key, `@keyframes ${key}{0%,${s0}%{stroke-dasharray:0 ${f(L)}}${s0 + 9}%,100%{stroke-dasharray:${f(len)} ${f(L)}}}.${key}{animation:${key} 12s 1 both}`);
+    c.anims.set(key, `@keyframes ${key}{0%,${s0}%{stroke-dasharray:0 ${f(L)}}${s0 + 9}%,92%{stroke-dasharray:${f(len)} ${f(L)}}97%,100%{stroke-dasharray:0 ${f(L)}}}.${key}{animation:${key} 12s infinite}`);
     c.add(`<circle class="${key}" cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${col[i]}" stroke-width="46" stroke-dasharray="${f(len)} ${f(L)}" stroke-dashoffset="${f(-at)}" transform="rotate(-90 ${cx} ${cy})"/>`);
     at += len;
     c.sq(372, 150 + k * 66, 22, col[i]);
@@ -236,7 +246,7 @@ async function city(t) {
     const x = ox + q.w * A - q.r * C, y = oy + q.w * B + q.r * D, k = 0.86;
     const lv = q.n ? Math.min(4, Math.ceil(q.n / max * 4)) : 0;
     const h = q.n ? 16 + Math.sqrt(q.n / max) * 100 : 3;
-    const col = q.n ? mix(rainbow(t, q.w / 53), dark(t) ? '#05060F' : '#FFFFFF', (4 - lv) * 0.09) : t.empty;
+    const col = q.n ? mix(rainbow(t, q.w / 53), '#FFFFFF', lv * 0.05) : t.empty;
     const a = [x, y], b = [x + A * k, y + B * k], e = [x + (A - C) * k, y + (B + D) * k], g = [x - C * k, y + D * k];
     const P = (pts, up) => pts.map(([px, py], j) => `${f(px)},${f(py - up[j])}`).join(' ');
     const poly = `<polygon points="${P([g, e, e, g], [h, h, 0, 0])}" fill="${shade(col, 0.72)}"/><polygon points="${P([e, b, b, e], [h, h, 0, 0])}" fill="${shade(col, 0.52)}"/><polygon points="${P([a, b, e, g], [h, h, h, h])}" fill="${col}"/>`;
@@ -244,7 +254,7 @@ async function city(t) {
     const key = 'g' + Math.min(40, q.w);
     if (!c.anims.has(key)) {
       const s0 = f(2 + Math.min(40, q.w) * 0.55);
-      c.anims.set(key, `@keyframes ${key}{0%,${s0}%{transform:scaleY(.02)}${f(s0 + 6)}%,100%{transform:none}}.${key}{animation:${key} 14s 1 both;transform-box:fill-box;transform-origin:50% 100%}`);
+      c.anims.set(key, `@keyframes ${key}{0%,${s0}%{transform:scaleY(.02)}${f(s0 + 6)}%,92%{transform:none}97%,100%{transform:scaleY(.02)}}.${key}{animation:${key} 14s infinite;transform-box:fill-box;transform-origin:50% 100%}`);
     }
     c.add(`<g class="${key}">${poly}</g>`);
   }
@@ -275,7 +285,7 @@ async function fish(t) {
     kf += `${f(r * span * 100 + (r ? 0.05 : 0))}%{transform:translate(${f(a)}px,${f(y)}px) scaleX(${dir})}${f((r + 1) * span * 100 - 0.05)}%{transform:translate(${f(b)}px,${f(y)}px) scaleX(${dir})}`;
   }
   c.anims.set('fish', `@keyframes fish{${kf}96%,100%{transform:translate(${x0 + 9}px,${y0 + 9}px) scaleX(1)}}.fish{animation:fish ${T}s linear infinite}@keyframes tail{50%{transform:scaleY(.6)}}.tail{animation:tail .5s infinite;transform-box:fill-box;transform-origin:right center}`);
-  c.add(`<g class="fish" transform="translate(${x0 + 9} ${y0 + 9})"><path class="tail" d="M-16 0L-32 -14L-28 0L-32 14Z" fill="#F0883E"/><ellipse rx="20" ry="12.5" fill="#FFA657"/><path d="M-4 -12Q3 -22 10 -10Z" fill="#F0883E"/><circle cx="10" cy="-3" r="3.6" fill="#fff"/><circle cx="11" cy="-3" r="2" fill="#111"/><path d="M14 5Q17 7 20 3" stroke="#8a3b06" stroke-width="1.6" fill="none"/></g>`);
+  c.add(`<g class="fish" transform="translate(${x0 + 9} ${y0 + 9})"><path class="tail" d="M-16 0L-32 -14L-28 0L-32 14Z" fill="#3E8E7E"/><ellipse rx="20" ry="12.5" fill="#EEEEEE"/><path d="M-4 -12Q3 -22 10 -10Z" fill="#3E8E7E"/><circle cx="10" cy="-3" r="3.6" fill="#fff"/><circle cx="11" cy="-3" r="2" fill="#111"/><path d="M14 5Q17 7 20 3" stroke="#123458" stroke-width="1.6" fill="none"/></g>`);
   c.text(40, 302, 'empty days are food. commit days survive.', 18, t.sub);
   return c.svg(true);
 }
@@ -331,7 +341,7 @@ async function focus(t) {
   items.forEach(([title, ic, lines, a], i) => {
     const x = 40 + i * 303, col = t.acc[a], k = 'fl' + i;
     c.anims.set(k, `@keyframes ${k}{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}.${k}{animation:${k} 5s ${f(i * 0.6)}s ease-in-out infinite}`);
-    let g = `<rect x="${x}" y="88" width="291" height="214" rx="18" fill="${t.tile}" fill-opacity=".82" stroke="${col}" stroke-opacity=".6" stroke-width="2"/><circle cx="${x + 52}" cy="140" r="32" fill="${col}" fill-opacity=".16"/>${c.icon(ic, x + 32, 120, 40, col)}${c.str(x + 98, 149, title, title.length > 10 ? 19 : 23, t.text)}`;
+    let g = `<rect x="${x}" y="88" width="291" height="214" rx="18" fill="${t.tile}" stroke="${col}" stroke-opacity=".6" stroke-width="2"/><circle cx="${x + 52}" cy="140" r="32" fill="${col}" fill-opacity=".16"/>${c.icon(ic, x + 32, 120, 40, col)}${c.str(x + 98, 149, title, title.length > 10 ? 19 : 23, t.text)}`;
     lines.forEach((l, j) => { g += `<rect x="${x + 24}" y="${203 + j * 34}" width="11" height="11" rx="3" fill="${col}"/>` + c.str(x + 46, 214 + j * 34, l, 17, t.sub); });
     c.add(`<g class="${k}">${g}</g>`);
   });
@@ -343,7 +353,7 @@ async function tiles(t) {
   const items = [[data.total, 'contributions / year', 0], [data.days.filter(d => d.contributionCount).length, 'active days', 7], [data.repos, 'public repos', 5], [data.prs, 'pull requests', 4]];
   items.forEach(([v, l, a], i) => {
     const x = 40 + i * 303, col = t.acc[a];
-    c.add(`<g class="${c.anim('pop', 0.3 + i * 0.35)}"><rect x="${x}" y="28" width="291" height="134" rx="18" fill="${t.tile}" fill-opacity=".82" stroke="${col}" stroke-opacity=".6" stroke-width="2"/>${c.str(x + 145, 103, String(v), 58, col, 'text-anchor="middle"')}${c.str(x + 145, 140, l, 17, t.sub, 'text-anchor="middle"')}</g>`);
+    c.add(`<g class="${c.anim('pop', 0.3 + i * 0.35)}"><rect x="${x}" y="28" width="291" height="134" rx="18" fill="${t.tile}" stroke="${col}" stroke-opacity=".6" stroke-width="2"/>${c.str(x + 145, 103, String(v), 58, col, 'text-anchor="middle"')}${c.str(x + 145, 140, l, 17, t.sub, 'text-anchor="middle"')}</g>`);
   });
   return c.svg(true);
 }
@@ -360,7 +370,7 @@ async function activity(t) {
   const line = pts.map(([x, y], i) => { if (!i) return `M${f(x)} ${f(y)}`; const [px, py] = pts[i - 1], mx = (px + x) / 2; return `C${f(mx)} ${f(py)} ${f(mx)} ${f(y)} ${f(x)} ${f(y)}`; }).join('');
   c.add(`<defs><linearGradient id="lnG" x1="${X0}" x2="${X1}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${t.acc[0]}"/><stop offset=".5" stop-color="${t.acc[4]}"/><stop offset="1" stop-color="${t.acc[7]}"/></linearGradient><linearGradient id="arG" x2="0" y2="1"><stop offset="0" stop-color="${t.acc[5]}" stop-opacity=".5"/><stop offset="1" stop-color="${t.acc[5]}" stop-opacity="0"/></linearGradient></defs>`);
   c.add(`<path class="${c.anim('fade', 2.2)}" d="${line}L${X1} ${Y0}L${X0} ${Y0}Z" fill="url(#arG)"/><path class="draw" d="${line}" fill="none" stroke="url(#lnG)" stroke-width="5" stroke-linecap="round" pathLength="1" stroke-dasharray="1"/>`);
-  c.anims.set('draw', `@keyframes draw{0%,3%{stroke-dashoffset:1}28%,100%{stroke-dashoffset:0}}.draw{animation:draw 12s 1 both}`);
+  c.anims.set('draw', `@keyframes draw{0%,3%{stroke-dashoffset:1}28%,92%{stroke-dashoffset:0}97%,100%{stroke-dashoffset:1}}.draw{animation:draw 12s infinite}`);
   pts.forEach(([x, y, k], i) => {
     c.add(`<circle class="${c.anim('pop', 0.4 + i * 0.25)}" cx="${f(x)}" cy="${f(y)}" r="7" fill="${rainbow(t, i / 12)}"/>`);
     c.text(x, 402, new Date(k + '-15').toLocaleDateString('en-GB', { month: 'short', timeZone: 'UTC' }).slice(0, 1), 16, t.sub, 'text-anchor="middle"');
@@ -377,8 +387,8 @@ async function weekday(t) {
   for (const d of data.days) sum[new Date(d.date + 'T00:00:00Z').getUTCDay()] += d.contributionCount;
   const max = Math.max(1, ...sum), names = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
   sum.forEach((v, i) => {
-    const h = 8 + v / max * 235, x = 46 + i * 78, col = t.acc[[0, 1, 2, 3, 4, 5, 7][i]], k = 'br' + i;
-    c.anims.set(k, `@keyframes ${k}{0%,${3 + i * 2}%{transform:scaleY(.02)}${14 + i * 2}%,100%{transform:none}}.${k}{animation:${k} 12s 1 both;transform-box:fill-box;transform-origin:50% 100%}`);
+    const h = 8 + v / max * 235, x = 46 + i * 78, col = i === sum.indexOf(max) ? (dark(t) ? '#D9F94A' : '#7A9E00') : t.stops[i % 5], k = 'br' + i;
+    c.anims.set(k, `@keyframes ${k}{0%,${3 + i * 2}%{transform:scaleY(.02)}${14 + i * 2}%,92%{transform:none}97%,100%{transform:scaleY(.02)}}.${k}{animation:${k} 12s infinite;transform-box:fill-box;transform-origin:50% 100%}`);
     c.add(`<rect class="${k}" x="${x}" y="${f(370 - h)}" width="58" height="${f(h)}" rx="14" fill="${col}"/>`);
     c.text(x + 29, 356 - h, String(v), 17, t.text, 'text-anchor="middle"');
     c.text(x + 29, 402, names[i], 16, t.sub, 'text-anchor="middle"');
@@ -387,7 +397,7 @@ async function weekday(t) {
   return c.svg(true);
 }
 
-const out = new URL('cards/v4/', here);
+const out = new URL('cards/v5/', here);
 fs.mkdirSync(out, { recursive: true });
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const cards = {
@@ -399,7 +409,7 @@ for (const [name, fn] of Object.entries(cards))
   for (const [mode, t] of Object.entries(themes))
     fs.writeFileSync(new URL(`${name}-${mode}.svg`, out), await fn(t, mode === 'dark'));
 
-const pic = (name, alt, width) => `<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/v4/${name}-dark.svg"><img src="profile/cards/v4/${name}-light.svg" width="${width}" alt="${esc(alt)}"></picture>`;
+const pic = (name, alt, width) => `<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/v5/${name}-dark.svg"><img src="profile/cards/v5/${name}-light.svg" width="${width}" alt="${esc(alt)}"></picture>`;
 const linked = (url, html) => `<a href="${esc(url)}">${html}</a>`;
 const P = cfg.projects.map(p => linked(p.url, pic(`project-${slug(p.name)}`, `${p.name}: ${p.desc}`, '49%')));
 const md = [
