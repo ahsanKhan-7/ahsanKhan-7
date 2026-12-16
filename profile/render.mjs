@@ -278,17 +278,17 @@ async function city(t) {
 }
 async function fish(t) {
   const c = new Card(1280, 330, t), days = data.days, T = 42, S = 22.4, x0 = 47, y0 = 100;
-  c.text(40, 54, '$ fish --eat empty-days', 26, t.acc[2]);
+  c.text(40, 54, '$ fish --eat empty-days', 26, t.acc[0]);
   const off = days.length ? new Date(days[0].date + 'T00:00:00Z').getUTCDay() : 0;
   const W = Math.ceil((days.length + off) / 7), span = 0.94 / 7;
   days.forEach((d, i) => {
     const p = i + off, w = Math.floor(p / 7), r = p % 7, x = x0 + w * S, y = y0 + r * S;
-    if (d.contributionCount) { c.sq(x, y, 18, rainbow(t, w / W)); return; }
-    c.sq(x, y, 18, t.empty);
+    if (d.contributionCount) { c.sq(x, y, 18, dark(t) ? '#D9F94A' : '#7A9E00'); return; }
+    c.sq(x, y, 18, dark(t) ? '#232D0E' : '#E3EDC4');
     const u = (r + (r % 2 ? 1 - w / W : w / W)) * span;
     const b = Math.round(u * 300), key = 'e' + b, at = f(b / 3);
     if (!c.anims.has(key)) c.anims.set(key, `@keyframes ${key}{0%,${at}%{opacity:1}${f(at + 0.3)}%,97%{opacity:0}99%,100%{opacity:1}}.${key}{animation:${key} ${T}s linear infinite}`);
-    c.add(`<circle class="${key}" cx="${f(x + 9)}" cy="${f(y + 9)}" r="4.2" fill="${rainbow(t, w / W)}" fill-opacity=".75"/>`);
+    c.add(`<circle class="${key}" cx="${f(x + 9)}" cy="${f(y + 9)}" r="4.2" fill="${dark(t) ? '#A8C634' : '#96B82E'}" fill-opacity=".75"/>`);
   });
   let kf = '';
   for (let r = 0; r < 7; r++) {
@@ -408,7 +408,7 @@ async function weekday(t) {
   return c.svg(true);
 }
 
-const out = new URL('cards/v8/', here);
+const out = new URL('cards/v9/', here);
 fs.mkdirSync(out, { recursive: true });
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const cards = {
@@ -420,7 +420,7 @@ for (const [name, fn] of Object.entries(cards))
   for (const [mode, t] of Object.entries(themes))
     fs.writeFileSync(new URL(`${name}-${mode}.svg`, out), await fn(t, mode === 'dark'));
 
-const pic = (name, alt, width) => `<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/v8/${name}-dark.svg"><img src="profile/cards/v8/${name}-light.svg" width="${width}" alt="${esc(alt)}"></picture>`;
+const pic = (name, alt, width) => `<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/v9/${name}-dark.svg"><img src="profile/cards/v9/${name}-light.svg" width="${width}" alt="${esc(alt)}"></picture>`;
 const linked = (url, html) => `<a href="${esc(url)}">${html}</a>`;
 const P = cfg.projects.map(p => linked(p.url, pic(`project-${slug(p.name)}`, `${p.name}: ${p.desc}`, '49%')));
 const md = [
