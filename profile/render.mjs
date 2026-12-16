@@ -101,10 +101,31 @@ const F = {
 
 async function header(t, dark) {
   const c = new Card(1280, 420, t, 14);
-  const photo = await sharp(new URL('portrait.png', here).pathname).resize(540, 540).webp({ quality: 86 }).toBuffer();
-  const PX = 40, PY = 30, PS = 360, glow = dark ? ['#5E7A8A', '#1D1D1F'] : ['#F5F5F7', '#A7B5BD'];
-  c.add(`<defs><radialGradient id="pg" cx=".5" cy=".3" r=".85"><stop offset="0" stop-color="${glow[0]}"/><stop offset="1" stop-color="${glow[1]}"/></radialGradient><clipPath id="pc"><rect x="${PX}" y="${PY}" width="${PS}" height="${PS}" rx="28"/></clipPath><linearGradient id="ps" x2="0" y2="1"><stop offset="0" stop-color="#D9F94A" stop-opacity="0"/><stop offset=".5" stop-color="#D9F94A" stop-opacity=".22"/><stop offset="1" stop-color="#D9F94A" stop-opacity="0"/></linearGradient></defs><g clip-path="url(#pc)"><rect x="${PX}" y="${PY}" width="${PS}" height="${PS}" fill="url(#pg)"/><image x="${PX}" y="${PY}" width="${PS}" height="${PS}" href="data:image/webp;base64,${photo.toString('base64')}"/><rect class="scan" x="${PX}" y="${PY - 70}" width="${PS}" height="70" fill="url(#ps)"/></g><rect x="${PX}" y="${PY}" width="${PS}" height="${PS}" rx="28" fill="none" stroke="url(#rim)" stroke-width="2.5"/>`);
-  c.anims.set('scan', `@keyframes scan{0%{transform:translateY(0)}55%,100%{transform:translateY(${PS + 70}px)}}.scan{animation:scan 6s ease-in-out infinite}`);
+  const N = 96, PX = 40, PY = 30, PS = 360, ds = PS / N;
+  const { data: px } = await sharp(new URL('portrait.png', here).pathname).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  const L = 14, bands = 16, cells = new Map();
+  for (let yy = 0; yy < N; yy++) for (let xx = 0; xx < N; xx++) {
+    const i = yy * N + xx, v = px[i * 4] / 255;
+    let fill;
+    if (px[i * 4 + 3] > 120) {
+      const q = Math.round(Math.pow(v, dark ? 0.9 : 0.8) * (L - 1)) / (L - 1);
+      fill = dark
+        ? (q < 0.55 ? mix('#0E1114', '#6B8797', q / 0.55) : mix('#6B8797', '#FFFFFF', (q - 0.55) / 0.45))
+        : (q < 0.55 ? mix('#111214', '#5E7A8A', q / 0.55) : mix('#5E7A8A', '#E9EDF0', (q - 0.55) / 0.45));
+    } else {
+      const d = Math.min(1, Math.hypot(xx / N - 0.5, yy / N - 0.35) / 0.75), q = Math.round(d * 6) / 6;
+      fill = dark ? mix('#3E5566', '#171B1F', q) : mix('#C3CDD3', '#E7EAEC', q);
+    }
+    const b = Math.floor((xx + yy) / (2 * N) * bands), key = b + '|' + fill;
+    cells.set(key, (cells.get(key) || '') + `M${f(PX + (xx + 0.5) * ds)} ${f(PY + (yy + 0.5) * ds)}h0`);
+  }
+  const groups = Array.from({ length: bands }, () => '');
+  for (const [key, d] of cells) {
+    const [b, fill] = key.split('|');
+    groups[b] += `<path d="${d}" fill="none" stroke="${fill}" stroke-width="${f(ds * 0.96)}" stroke-linecap="round"/>`;
+  }
+  c.add(`<rect x="${PX - 6}" y="${PY - 6}" width="${PS + 12}" height="${PS + 12}" rx="24" fill="${t.tile}" stroke="url(#rim)" stroke-width="2"/>`);
+  groups.forEach((g, b) => c.add(`<g class="${c.anim('fade', b * 0.14)}">${g}</g>`));
   const name = cfg.name.toUpperCase().replace(/[^A-Z ]/g, '').slice(0, 8);
   const cols = name.length * 6 + 1, rows = 9, step = Math.min(24, 800 / cols), x0 = 430, y0 = 55;
   for (let x = 0; x < cols; x++) for (let y = 0; y < rows; y++) {
@@ -387,7 +408,7 @@ async function weekday(t) {
   return c.svg(true);
 }
 
-const out = new URL('cards/v7/', here);
+const out = new URL('cards/v8/', here);
 fs.mkdirSync(out, { recursive: true });
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const cards = {
@@ -399,7 +420,7 @@ for (const [name, fn] of Object.entries(cards))
   for (const [mode, t] of Object.entries(themes))
     fs.writeFileSync(new URL(`${name}-${mode}.svg`, out), await fn(t, mode === 'dark'));
 
-const pic = (name, alt, width) => `<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/v7/${name}-dark.svg"><img src="profile/cards/v7/${name}-light.svg" width="${width}" alt="${esc(alt)}"></picture>`;
+const pic = (name, alt, width) => `<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/v8/${name}-dark.svg"><img src="profile/cards/v8/${name}-light.svg" width="${width}" alt="${esc(alt)}"></picture>`;
 const linked = (url, html) => `<a href="${esc(url)}">${html}</a>`;
 const P = cfg.projects.map(p => linked(p.url, pic(`project-${slug(p.name)}`, `${p.name}: ${p.desc}`, '49%')));
 const md = [
