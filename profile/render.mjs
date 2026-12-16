@@ -412,7 +412,7 @@ const out = new URL('cards/v9/', here);
 fs.mkdirSync(out, { recursive: true });
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const cards = {
-  header, tiles, focus, about, agent, stack, activity, weekday, languages, shipped: recent, city, fish, 'projects-head': projectsHead, footer,
+  header, about, stack, languages, shipped: recent, 'projects-head': projectsHead, footer,
   ...Object.fromEntries(cfg.projects.map(p => [`project-${slug(p.name)}`, t => project(t, p)])),
   ...Object.fromEntries(cfg.links.map(l => [`link-${slug(l.label)}`, t => link(t, l)])),
 };
@@ -423,21 +423,20 @@ for (const [name, fn] of Object.entries(cards))
 const pic = (name, alt, width) => `<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/v9/${name}-dark.svg"><img src="profile/cards/v9/${name}-light.svg" width="${width}" alt="${esc(alt)}"></picture>`;
 const linked = (url, html) => `<a href="${esc(url)}">${html}</a>`;
 const P = cfg.projects.map(p => linked(p.url, pic(`project-${slug(p.name)}`, `${p.name}: ${p.desc}`, '49%')));
+const featured = [
+  '## Featured work',
+  ...(cfg.featured || []).map(p => `**[${p.name}](${p.url})**: ${p.what}<br>\n${p.evidence}`),
+].join('\n\n');
 const md = [
   pic('header', `${cfg.name}, ${cfg.role}, ${cfg.location}`, '100%'),
-  pic('tiles', 'Contributions, active days, public repos and pull requests', '100%'),
-  pic('focus', 'Focus: AI agents, RAG, ML and vision, backend', '100%'),
   pic('about', 'About me: ' + cfg.about.map(a => a.msg).join('; '), '100%'),
-  pic('agent', 'Animated run of the hiring-agent LangGraph workflow', '100%'),
+  { raw: featured },
   pic('stack', 'Stack: ' + cfg.stack.map(s => s.name).join(', '), '100%'),
-  pic('languages', 'Most used languages', '49%') + '\n' + pic('shipped', 'Recently shipped work, updated daily', '49%'),
-  pic('activity', 'Contributions per month', '49%') + '\n' + pic('weekday', 'Contributions by weekday', '49%'),
-  pic('city', '3D city of contributions over the last year', '100%'),
-  pic('fish', 'A fish eating the empty days of the contribution graph', '100%'),
   pic('projects-head', 'Projects', '100%'),
   ...P.reduce((r, x, i) => (i % 2 ? r[r.length - 1] += '\n' + x : r.push(x), r), []),
+  pic('languages', 'Most used languages', '49%') + '\n' + pic('shipped', 'Recently shipped work, updated daily', '49%'),
   cfg.links.map(l => linked(l.url, pic(`link-${slug(l.label)}`, l.label, '23%'))).join('\n'),
   pic('footer', 'git push origin main. Everything up-to-date', '100%'),
-].map(x => `<p align="center">\n${x}\n</p>`).join('\n\n');
+].map(x => x.raw ?? `<p align="center">\n${x}\n</p>`).join('\n\n');
 fs.writeFileSync(new URL('README.md', root), md + '\n');
 console.log(`Rendered ${Object.keys(cards).length} cards (${real ? 'real data' : 'sample data'}).`);

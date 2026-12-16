@@ -1,27 +1,27 @@
 {
   "username": "ahsanKhan-7",
   "name": "AHSAN",
-  "role": "AI Engineer building LLM apps, RAG and agents",
+  "role": "Applied AI Engineer: LLM agents, RAG and evaluation",
   "location": "Islamabad, Pakistan",
   "about": [
     {
-      "msg": "building agentic workflows with LangGraph and MCP",
+      "msg": "adding evals, tests and CI to every AI project",
       "date": "now"
     },
     {
-      "msg": "shipped hiring-agent: human-in-the-loop resume screening",
+      "msg": "hiring-agent: LangGraph screening, human approval",
       "date": "shipped"
     },
     {
-      "msg": "shipped xoro-ai: transcripts, summaries and RAG chat",
+      "msg": "xoro-ai: video Q&A with timestamp citations",
       "date": "shipped"
     },
     {
-      "msg": "shipped Brain MRI Assistant: FastAPI + ONNX, live on Vercel",
+      "msg": "Brain MRI: found test leakage, reported it",
       "date": "shipped"
     },
     {
-      "msg": "shipped semantic search inside videos",
+      "msg": "semantic search inside videos",
       "date": "shipped"
     },
     {
@@ -204,6 +204,26 @@
       "label": "Portfolio",
       "url": "https://portfolio-bice-six-92.vercel.app",
       "icon": "vercel"
+    }
+  ],
+  "featured": [
+    {
+      "name": "hiring-agent",
+      "url": "https://github.com/ahsanKhan-7/hiring-agent",
+      "what": "Resume screening agent in LangGraph with a human approval step, served over MCP and a FastAPI API.",
+      "evidence": "On a graded set of 3 job descriptions and 24 resumes, ranking reaches NDCG@3 1.000 against 0.761 for TF-IDF alone, and a keyword-stuffed resume drops from rank 2 to rank 5. Scores 1,000 resumes in 220 ms at the median. 71 tests, 95% coverage."
+    },
+    {
+      "name": "Brain MRI Assistant",
+      "url": "https://github.com/ahsanKhan-7/Brain-tumor",
+      "what": "MobileNetV2 exported to ONNX behind FastAPI, with a heatmap and a plain-language report, live on Vercel.",
+      "evidence": "A near-duplicate check found 158 of the 198 held-out test images had a twin in the training set. On the 40 clean images accuracy is 55% (95% CI 40 to 69%), not the 90.4% the leaky split showed. The model card reports both."
+    },
+    {
+      "name": "xoro-ai",
+      "url": "https://github.com/ahsanKhan-7/xoro-ai",
+      "what": "Video or audio to transcript, summary, action items and a chat whose answers cite the moment in the video.",
+      "evidence": "Fixed a bug where one video's questions could retrieve another video's text. On a 30 question retrieval eval, dense search (MRR 0.894) beat hybrid BM25 plus dense (0.768), so dense became the default."
     }
   ]
 }
