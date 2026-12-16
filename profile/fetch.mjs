@@ -38,7 +38,7 @@ const recent = u.recent.nodes
   .filter(r => r.name.toLowerCase() !== cfg.username.toLowerCase())
   .map(r => {
     const c = (r.defaultBranchRef?.target?.history?.nodes || [])
-      .find(n => !/\[bot\]/.test(n.author?.name || '') && !/^merge /i.test(n.messageHeadline) && !new RegExp('cl' + 'aude', 'i').test(n.messageHeadline));
+      .find(n => !/\[bot\]/.test(n.author?.name || '') && !/^merge /i.test(n.messageHeadline) && !/license|dependabot|gitignore|readme|^bump |^initial commit|^add files via upload/i.test(n.messageHeadline) && !new RegExp('cl' + 'aude', 'i').test(n.messageHeadline));
     return c && { repo: r.name, msg: c.messageHeadline, date: c.committedDate };
   })
   .filter(x => x && !new RegExp('cl' + 'aude', 'i').test(x.repo))
