@@ -1,57 +1,70 @@
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img src="profile/cards/header-light.svg" width="100%" alt="AHSAN, AI Engineer building LLM apps, RAG and agents, Islamabad, Pakistan"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/v3/header-dark.svg"><img src="profile/cards/v3/header-light.svg" width="100%" alt="AHSAN, AI Engineer building LLM apps, RAG and agents, Islamabad, Pakistan"></picture>
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" width="100%" alt="About me: building agentic workflows with LangGraph and MCP; shipped hiring-agent: human-in-the-loop resume screening; shipped xoro-ai: transcripts, summaries and RAG chat; shipped Brain MRI Assistant: FastAPI + ONNX, live on Vercel; shipped semantic search inside videos; ML with scikit-learn, XGBoost and SHAP"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/v3/tiles-dark.svg"><img src="profile/cards/v3/tiles-light.svg" width="100%" alt="Contributions, active days, public repos and pull requests"></picture>
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/agent-dark.svg"><img src="profile/cards/agent-light.svg" width="100%" alt="Animated run of the hiring-agent LangGraph workflow"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/v3/focus-dark.svg"><img src="profile/cards/v3/focus-light.svg" width="100%" alt="Focus: AI agents, RAG, ML and vision, backend"></picture>
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg"><img src="profile/cards/stack-light.svg" width="100%" alt="Stack: Python, FastAPI, LangGraph, LangChain, MCP, Gemini, Mistral, ChromaDB, PyTorch, SBERT, Whisper, ONNX, sklearn, XGBoost, SHAP, NumPy, pandas, Streamlit, Flask, SQLite, Pydantic, pytest, Docker, Actions"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/v3/about-dark.svg"><img src="profile/cards/v3/about-light.svg" width="100%" alt="About me: building agentic workflows with LangGraph and MCP; shipped hiring-agent: human-in-the-loop resume screening; shipped xoro-ai: transcripts, summaries and RAG chat; shipped Brain MRI Assistant: FastAPI + ONNX, live on Vercel; shipped semantic search inside videos; ML with scikit-learn, XGBoost and SHAP"></picture>
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Most used languages"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/shipped-dark.svg"><img src="profile/cards/shipped-light.svg" width="49%" alt="Recently shipped work, updated daily"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/v3/agent-dark.svg"><img src="profile/cards/v3/agent-light.svg" width="100%" alt="Animated run of the hiring-agent LangGraph workflow"></picture>
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/city-dark.svg"><img src="profile/cards/city-light.svg" width="100%" alt="3D city of contributions over the last year"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/v3/stack-dark.svg"><img src="profile/cards/v3/stack-light.svg" width="100%" alt="Stack: Python, FastAPI, LangGraph, LangChain, MCP, Gemini, Mistral, ChromaDB, PyTorch, SBERT, Whisper, ONNX, sklearn, XGBoost, SHAP, NumPy, pandas, Streamlit, Flask, SQLite, Pydantic, pytest, Docker, Actions"></picture>
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/fish-dark.svg"><img src="profile/cards/fish-light.svg" width="100%" alt="A fish eating the empty days of the contribution graph"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/v3/languages-dark.svg"><img src="profile/cards/v3/languages-light.svg" width="49%" alt="Most used languages"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/v3/shipped-dark.svg"><img src="profile/cards/v3/shipped-light.svg" width="49%" alt="Recently shipped work, updated daily"></picture>
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-head-dark.svg"><img src="profile/cards/projects-head-light.svg" width="100%" alt="Projects"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/v3/activity-dark.svg"><img src="profile/cards/v3/activity-light.svg" width="49%" alt="Contributions per month"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/v3/weekday-dark.svg"><img src="profile/cards/v3/weekday-light.svg" width="49%" alt="Contributions by weekday"></picture>
 </p>
 
 <p align="center">
-<a href="https://github.com/ahsanKhan-7/hiring-agent"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-hiring-agent-dark.svg"><img src="profile/cards/project-hiring-agent-light.svg" width="49%" alt="hiring-agent: Agentic resume screening with human approval, served over MCP and an API"></picture></a>
-<a href="https://github.com/ahsanKhan-7/xoro-ai"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-xoro-ai-dark.svg"><img src="profile/cards/project-xoro-ai-light.svg" width="49%" alt="xoro-ai: Turns video or audio into transcripts, summaries and a grounded RAG chat"></picture></a>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/v3/city-dark.svg"><img src="profile/cards/v3/city-light.svg" width="100%" alt="3D city of contributions over the last year"></picture>
 </p>
 
 <p align="center">
-<a href="https://github.com/ahsanKhan-7/-AI-Resume-Intelligence-Candidate-Ranking-Platform"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-ai-resume-intelligence-dark.svg"><img src="profile/cards/project-ai-resume-intelligence-light.svg" width="49%" alt="AI Resume Intelligence: Ranks resumes against a job description and shows missing skills"></picture></a>
-<a href="https://github.com/ahsanKhan-7/ai-semantic-video-search"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-ai-semantic-video-search-dark.svg"><img src="profile/cards/project-ai-semantic-video-search-light.svg" width="49%" alt="ai-semantic-video-search: Search inside a video in natural language and jump to the moment"></picture></a>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/v3/fish-dark.svg"><img src="profile/cards/v3/fish-light.svg" width="100%" alt="A fish eating the empty days of the contribution graph"></picture>
 </p>
 
 <p align="center">
-<a href="https://github.com/ahsanKhan-7/Brain-tumor"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-brain-mri-assistant-dark.svg"><img src="profile/cards/project-brain-mri-assistant-light.svg" width="49%" alt="Brain MRI Assistant: Classifies brain MRI images with a heatmap and a plain-language report. Live demo"></picture></a>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/v3/projects-head-dark.svg"><img src="profile/cards/v3/projects-head-light.svg" width="100%" alt="Projects"></picture>
 </p>
 
 <p align="center">
-<a href="https://github.com/ahsanKhan-7"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-github-dark.svg"><img src="profile/cards/link-github-light.svg" width="23%" alt="GitHub"></picture></a>
-<a href="https://www.linkedin.com/in/ahsankhan7/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-linkedin-dark.svg"><img src="profile/cards/link-linkedin-light.svg" width="23%" alt="LinkedIn"></picture></a>
-<a href="mailto:aahsankhaan7@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-email-dark.svg"><img src="profile/cards/link-email-light.svg" width="23%" alt="Email"></picture></a>
-<a href="https://portfolio-bice-six-92.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-portfolio-dark.svg"><img src="profile/cards/link-portfolio-light.svg" width="23%" alt="Portfolio"></picture></a>
+<a href="https://github.com/ahsanKhan-7/hiring-agent"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/v3/project-hiring-agent-dark.svg"><img src="profile/cards/v3/project-hiring-agent-light.svg" width="49%" alt="hiring-agent: Agentic resume screening with human approval, served over MCP and an API"></picture></a>
+<a href="https://github.com/ahsanKhan-7/xoro-ai"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/v3/project-xoro-ai-dark.svg"><img src="profile/cards/v3/project-xoro-ai-light.svg" width="49%" alt="xoro-ai: Turns video or audio into transcripts, summaries and a grounded RAG chat"></picture></a>
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/footer-dark.svg"><img src="profile/cards/footer-light.svg" width="100%" alt="git push origin main. Everything up-to-date"></picture>
+<a href="https://github.com/ahsanKhan-7/-AI-Resume-Intelligence-Candidate-Ranking-Platform"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/v3/project-ai-resume-intelligence-dark.svg"><img src="profile/cards/v3/project-ai-resume-intelligence-light.svg" width="49%" alt="AI Resume Intelligence: Ranks resumes against a job description and shows missing skills"></picture></a>
+<a href="https://github.com/ahsanKhan-7/ai-semantic-video-search"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/v3/project-ai-semantic-video-search-dark.svg"><img src="profile/cards/v3/project-ai-semantic-video-search-light.svg" width="49%" alt="ai-semantic-video-search: Search inside a video in natural language and jump to the moment"></picture></a>
+</p>
+
+<p align="center">
+<a href="https://github.com/ahsanKhan-7/Brain-tumor"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/v3/project-brain-mri-assistant-dark.svg"><img src="profile/cards/v3/project-brain-mri-assistant-light.svg" width="49%" alt="Brain MRI Assistant: Classifies brain MRI images with a heatmap and a plain-language report. Live demo"></picture></a>
+</p>
+
+<p align="center">
+<a href="https://github.com/ahsanKhan-7"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/v3/link-github-dark.svg"><img src="profile/cards/v3/link-github-light.svg" width="23%" alt="GitHub"></picture></a>
+<a href="https://www.linkedin.com/in/ahsankhan7/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/v3/link-linkedin-dark.svg"><img src="profile/cards/v3/link-linkedin-light.svg" width="23%" alt="LinkedIn"></picture></a>
+<a href="mailto:aahsankhaan7@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/v3/link-email-dark.svg"><img src="profile/cards/v3/link-email-light.svg" width="23%" alt="Email"></picture></a>
+<a href="https://portfolio-bice-six-92.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/v3/link-portfolio-dark.svg"><img src="profile/cards/v3/link-portfolio-light.svg" width="23%" alt="Portfolio"></picture></a>
+</p>
+
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/v3/footer-dark.svg"><img src="profile/cards/v3/footer-light.svg" width="100%" alt="git push origin main. Everything up-to-date"></picture>
 </p>
