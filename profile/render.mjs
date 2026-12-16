@@ -44,7 +44,7 @@ class Card {
       const p = s => f((s / this.dur) * 100), a = p(d), b = p(d + 0.45), c = 92, e = 97;
       const from = { pop: 'opacity:0;transform:scale(.2)', fade: 'opacity:0', drop: 'opacity:0;transform:translateY(-60px)', flip: 'opacity:0;transform:scaleX(0)' }[kind];
       const to = 'opacity:1;transform:none';
-      this.anims.set(key, `@keyframes ${key}{0%,${a}%{${from}}${b}%,${c}%{${to}}${e}%,100%{${from}}}.${key}{animation:${key} ${this.dur}s infinite;transform-box:fill-box;transform-origin:center}`);
+      this.anims.set(key, `@keyframes ${key}{0%,${a}%{${from}}${b}%,100%{${to}}}.${key}{animation:${key} ${this.dur}s 1 both;transform-box:fill-box;transform-origin:center}`);
     }
     return key;
   }
@@ -126,7 +126,7 @@ async function about(t) {
   const n = cfg.about.length, c = new Card(1280, 130 + n * 58, t);
   c.text(40, 58, '$ git log --graph', 26, t.acc[5]);
   c.add(`<line class="line" x1="56" y1="112" x2="56" y2="${112 + (n - 1) * 58}" stroke="${t.acc[5]}" stroke-width="4" pathLength="1" stroke-dasharray="1"/>`);
-  c.anims.set('line', `@keyframes line{0%,3%{stroke-dashoffset:1}28%,92%{stroke-dashoffset:0}97%,100%{stroke-dashoffset:1}}.line{animation:line 12s infinite}`);
+  c.anims.set('line', `@keyframes line{0%,3%{stroke-dashoffset:1}28%,100%{stroke-dashoffset:0}}.line{animation:line 12s 1 both}`);
   cfg.about.forEach((a, i) => {
     const y = 112 + i * 58;
     let g = `<rect x="44" y="${y - 12}" width="24" height="24" rx="6" fill="${t.acc[[0, 2, 4, 5, 7, 1][i % 6]]}"/>` + c.str(94, y + 8, hash(a.msg), 22, t.acc[[0, 2, 4, 5, 7, 1][i % 6]]);
@@ -167,7 +167,7 @@ async function languages(t) {
   top.forEach(([name], i) => {
     if (!pct[i]) return;
     const len = L * exact[i] / 100, key = 'dn' + i, s0 = 3 + k * 4;
-    c.anims.set(key, `@keyframes ${key}{0%,${s0}%{stroke-dasharray:0 ${f(L)}}${s0 + 9}%,92%{stroke-dasharray:${f(len)} ${f(L)}}97%,100%{stroke-dasharray:0 ${f(L)}}}.${key}{animation:${key} 12s infinite}`);
+    c.anims.set(key, `@keyframes ${key}{0%,${s0}%{stroke-dasharray:0 ${f(L)}}${s0 + 9}%,100%{stroke-dasharray:${f(len)} ${f(L)}}}.${key}{animation:${key} 12s 1 both}`);
     c.add(`<circle class="${key}" cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${col[i]}" stroke-width="46" stroke-dasharray="${f(len)} ${f(L)}" stroke-dashoffset="${f(-at)}" transform="rotate(-90 ${cx} ${cy})"/>`);
     at += len;
     c.sq(372, 150 + k * 66, 22, col[i]);
@@ -244,7 +244,7 @@ async function city(t) {
     const key = 'g' + Math.min(40, q.w);
     if (!c.anims.has(key)) {
       const s0 = f(2 + Math.min(40, q.w) * 0.55);
-      c.anims.set(key, `@keyframes ${key}{0%,${s0}%{transform:scaleY(.02)}${f(s0 + 6)}%,92%{transform:none}97%,100%{transform:scaleY(.02)}}.${key}{animation:${key} 14s infinite;transform-box:fill-box;transform-origin:50% 100%}`);
+      c.anims.set(key, `@keyframes ${key}{0%,${s0}%{transform:scaleY(.02)}${f(s0 + 6)}%,100%{transform:none}}.${key}{animation:${key} 14s 1 both;transform-box:fill-box;transform-origin:50% 100%}`);
     }
     c.add(`<g class="${key}">${poly}</g>`);
   }
@@ -360,7 +360,7 @@ async function activity(t) {
   const line = pts.map(([x, y], i) => { if (!i) return `M${f(x)} ${f(y)}`; const [px, py] = pts[i - 1], mx = (px + x) / 2; return `C${f(mx)} ${f(py)} ${f(mx)} ${f(y)} ${f(x)} ${f(y)}`; }).join('');
   c.add(`<defs><linearGradient id="lnG" x1="${X0}" x2="${X1}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${t.acc[0]}"/><stop offset=".5" stop-color="${t.acc[4]}"/><stop offset="1" stop-color="${t.acc[7]}"/></linearGradient><linearGradient id="arG" x2="0" y2="1"><stop offset="0" stop-color="${t.acc[5]}" stop-opacity=".5"/><stop offset="1" stop-color="${t.acc[5]}" stop-opacity="0"/></linearGradient></defs>`);
   c.add(`<path class="${c.anim('fade', 2.2)}" d="${line}L${X1} ${Y0}L${X0} ${Y0}Z" fill="url(#arG)"/><path class="draw" d="${line}" fill="none" stroke="url(#lnG)" stroke-width="5" stroke-linecap="round" pathLength="1" stroke-dasharray="1"/>`);
-  c.anims.set('draw', `@keyframes draw{0%,3%{stroke-dashoffset:1}28%,92%{stroke-dashoffset:0}97%,100%{stroke-dashoffset:1}}.draw{animation:draw 12s infinite}`);
+  c.anims.set('draw', `@keyframes draw{0%,3%{stroke-dashoffset:1}28%,100%{stroke-dashoffset:0}}.draw{animation:draw 12s 1 both}`);
   pts.forEach(([x, y, k], i) => {
     c.add(`<circle class="${c.anim('pop', 0.4 + i * 0.25)}" cx="${f(x)}" cy="${f(y)}" r="7" fill="${rainbow(t, i / 12)}"/>`);
     c.text(x, 402, new Date(k + '-15').toLocaleDateString('en-GB', { month: 'short', timeZone: 'UTC' }).slice(0, 1), 16, t.sub, 'text-anchor="middle"');
@@ -378,7 +378,7 @@ async function weekday(t) {
   const max = Math.max(1, ...sum), names = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
   sum.forEach((v, i) => {
     const h = 8 + v / max * 235, x = 46 + i * 78, col = t.acc[[0, 1, 2, 3, 4, 5, 7][i]], k = 'br' + i;
-    c.anims.set(k, `@keyframes ${k}{0%,${3 + i * 2}%{transform:scaleY(.02)}${14 + i * 2}%,92%{transform:none}97%,100%{transform:scaleY(.02)}}.${k}{animation:${k} 12s infinite;transform-box:fill-box;transform-origin:50% 100%}`);
+    c.anims.set(k, `@keyframes ${k}{0%,${3 + i * 2}%{transform:scaleY(.02)}${14 + i * 2}%,100%{transform:none}}.${k}{animation:${k} 12s 1 both;transform-box:fill-box;transform-origin:50% 100%}`);
     c.add(`<rect class="${k}" x="${x}" y="${f(370 - h)}" width="58" height="${f(h)}" rx="14" fill="${col}"/>`);
     c.text(x + 29, 356 - h, String(v), 17, t.text, 'text-anchor="middle"');
     c.text(x + 29, 402, names[i], 16, t.sub, 'text-anchor="middle"');
@@ -387,7 +387,7 @@ async function weekday(t) {
   return c.svg(true);
 }
 
-const out = new URL('cards/v3/', here);
+const out = new URL('cards/v4/', here);
 fs.mkdirSync(out, { recursive: true });
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const cards = {
@@ -399,7 +399,7 @@ for (const [name, fn] of Object.entries(cards))
   for (const [mode, t] of Object.entries(themes))
     fs.writeFileSync(new URL(`${name}-${mode}.svg`, out), await fn(t, mode === 'dark'));
 
-const pic = (name, alt, width) => `<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/v3/${name}-dark.svg"><img src="profile/cards/v3/${name}-light.svg" width="${width}" alt="${esc(alt)}"></picture>`;
+const pic = (name, alt, width) => `<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/v4/${name}-dark.svg"><img src="profile/cards/v4/${name}-light.svg" width="${width}" alt="${esc(alt)}"></picture>`;
 const linked = (url, html) => `<a href="${esc(url)}">${html}</a>`;
 const P = cfg.projects.map(p => linked(p.url, pic(`project-${slug(p.name)}`, `${p.name}: ${p.desc}`, '49%')));
 const md = [
