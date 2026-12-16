@@ -16,7 +16,7 @@
 
 <p align="center">
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Most used languages"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/recent-dark.svg"><img src="profile/cards/recent-light.svg" width="49%" alt="Recently shipped work, updated daily"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/shipped-dark.svg"><img src="profile/cards/shipped-light.svg" width="49%" alt="Recently shipped work, updated daily"></picture>
 </p>
 
 <p align="center">

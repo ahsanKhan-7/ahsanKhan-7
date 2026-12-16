@@ -301,7 +301,7 @@ const out = new URL('cards/', here);
 fs.mkdirSync(out, { recursive: true });
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const cards = {
-  header, about, agent, stack, languages, recent, city, fish, 'projects-head': projectsHead, footer,
+  header, about, agent, stack, languages, shipped: recent, city, fish, 'projects-head': projectsHead, footer,
   ...Object.fromEntries(cfg.projects.map(p => [`project-${slug(p.name)}`, t => project(t, p)])),
   ...Object.fromEntries(cfg.links.map(l => [`link-${slug(l.label)}`, t => link(t, l)])),
 };
@@ -317,7 +317,7 @@ const md = [
   pic('about', 'About me: ' + cfg.about.map(a => a.msg).join('; '), '100%'),
   pic('agent', 'Animated run of the hiring-agent LangGraph workflow', '100%'),
   pic('stack', 'Stack: ' + cfg.stack.map(s => s.name).join(', '), '100%'),
-  pic('languages', 'Most used languages', '49%') + '\n' + pic('recent', 'Recently shipped work, updated daily', '49%'),
+  pic('languages', 'Most used languages', '49%') + '\n' + pic('shipped', 'Recently shipped work, updated daily', '49%'),
   pic('city', '3D city of contributions over the last year', '100%'),
   pic('fish', 'A fish eating the empty days of the contribution graph', '100%'),
   pic('projects-head', 'Projects', '100%'),
