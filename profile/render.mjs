@@ -16,14 +16,14 @@ function sample() {
 }
 const data = real ? JSON.parse(fs.readFileSync(dataUrl)) : sample();
 
-const PAL = ['#123458', '#3E8E7E', '#EEEEEE', '#15370D', '#853953'];
+const PAL = ['#1D1D1F', '#2C3E50', '#5E7A8A', '#A7B5BD', '#F5F5F7'];
 const themes = {
-  light: { card: '#EEEEEE', border: '#C9D2D6', text: '#0D1B26', sub: '#4A5A63', tile: 'url(#gl)', empty: '#DDE2E4', blob: 0.34, veil: '#FFFFFF', veilO: 0.34,
-    acc: ['#5C7A00', '#8A6A00', '#853953', '#853953', '#853953', '#123458', '#15370D', '#2C6E61'],
-    stops: PAL.map(c => c === '#EEEEEE' ? '#8E9BA3' : c) },
-  dark: { card: '#080C10', border: '#2B363D', text: '#F5F5F5', sub: '#B9C3C9', tile: 'url(#gl)', empty: '#1B252C', blob: 0.95, veil: '#05080B', veilO: 0.44,
-    acc: ['#D9F94A', '#EEEEEE', '#E3A0BA', '#D37F9F', '#D37F9F', '#8FB8E6', '#8CC47A', '#6FCBB9'],
-    stops: ['#3D72AE', '#3E8E7E', '#EEEEEE', '#4E8F3B', '#B04F70'] },
+  light: { card: '#F5F5F7', border: '#C9D0D5', text: '#1D1D1F', sub: '#4F5B63', tile: 'url(#gl)', empty: '#E0E4E7', blob: 0.3, veil: '#FFFFFF', veilO: 0.36,
+    acc: ['#5C7A00', '#4C6A7A', '#2C3E50', '#2C3E50', '#3F5866', '#2C3E50', '#3F5866', '#4C6A7A'],
+    stops: ['#1D1D1F', '#2C3E50', '#5E7A8A', '#8496A0', '#A7B5BD'] },
+  dark: { card: '#0C0C0E', border: '#2E3338', text: '#F5F5F7', sub: '#A7B5BD', tile: 'url(#gl)', empty: '#202429', blob: 0.9, veil: '#08090B', veilO: 0.38,
+    acc: ['#D9F94A', '#F5F5F7', '#C5D0D6', '#A7B5BD', '#C5D0D6', '#8FA8B8', '#A7B5BD', '#7F9BAB'],
+    stops: ['#52708A', '#6B8797', '#8A9FAB', '#B5C1C8', '#F5F5F7'] },
 };
 function mix(a, b, k) {
   const x = parseInt(a.slice(1), 16), y = parseInt(b.slice(1), 16);
@@ -75,7 +75,7 @@ class Card {
     }
     const t = this.t, w = this.w, h = this.h, dk = t === themes.dark, R = Math.max(w / 3.4, h * 0.75);
     const pos = [[0.06, 0.2], [0.28, 0.9], [0.5, 0.05], [0.72, 0.95], [0.95, 0.25]];
-    const blobs = PAL.map((col, i) => `<radialGradient id="pb${i}"><stop offset="0" stop-color="${col}" stop-opacity="${col === '#EEEEEE' ? (dk ? 0.26 : 0.9) : t.blob}"/><stop offset=".55" stop-color="${col}" stop-opacity="${col === '#EEEEEE' ? (dk ? 0.1 : 0.5) : f(t.blob * 0.55)}"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></radialGradient>`).join('');
+    const blobs = PAL.map((col, i) => `<radialGradient id="pb${i}"><stop offset="0" stop-color="${col}" stop-opacity="${col === '#F5F5F7' ? (dk ? 0.26 : 0.9) : t.blob}"/><stop offset=".55" stop-color="${col}" stop-opacity="${col === '#F5F5F7' ? (dk ? 0.1 : 0.5) : f(t.blob * 0.55)}"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></radialGradient>`).join('');
     const circles = pos.map(([x, y], i) => `<circle class="bl${i}" cx="${f(w * x)}" cy="${f(h * y)}" r="${f(R)}" fill="url(#pb${i})"/>`).join('');
     const drift = pos.map(([x, y], i) => `@keyframes bl${i}{50%{transform:translate(${f(w * (i % 2 ? -0.09 : 0.09))}px,${f(h * (y > 0.5 ? -0.28 : 0.28))}px)}}.bl${i}{animation:bl${i} ${9 + i * 1.7}s ease-in-out infinite}`).join('')
       + `@keyframes shine{0%,12%{transform:translateX(${f(-w * 0.6)}px) skewX(-18deg)}55%,100%{transform:translateX(${f(w * 1.5)}px) skewX(-18deg)}}.shine{animation:shine 7.5s ease-in-out infinite}`
@@ -285,7 +285,7 @@ async function fish(t) {
     kf += `${f(r * span * 100 + (r ? 0.05 : 0))}%{transform:translate(${f(a)}px,${f(y)}px) scaleX(${dir})}${f((r + 1) * span * 100 - 0.05)}%{transform:translate(${f(b)}px,${f(y)}px) scaleX(${dir})}`;
   }
   c.anims.set('fish', `@keyframes fish{${kf}96%,100%{transform:translate(${x0 + 9}px,${y0 + 9}px) scaleX(1)}}.fish{animation:fish ${T}s linear infinite}@keyframes tail{50%{transform:scaleY(.6)}}.tail{animation:tail .5s infinite;transform-box:fill-box;transform-origin:right center}`);
-  c.add(`<g class="fish" transform="translate(${x0 + 9} ${y0 + 9})"><path class="tail" d="M-16 0L-32 -14L-28 0L-32 14Z" fill="#3E8E7E"/><ellipse rx="20" ry="12.5" fill="#EEEEEE"/><path d="M-4 -12Q3 -22 10 -10Z" fill="#3E8E7E"/><circle cx="10" cy="-3" r="3.6" fill="#fff"/><circle cx="11" cy="-3" r="2" fill="#111"/><path d="M14 5Q17 7 20 3" stroke="#123458" stroke-width="1.6" fill="none"/></g>`);
+  c.add(`<g class="fish" transform="translate(${x0 + 9} ${y0 + 9})"><path class="tail" d="M-16 0L-32 -14L-28 0L-32 14Z" fill="#5E7A8A"/><ellipse rx="20" ry="12.5" fill="#F5F5F7"/><path d="M-4 -12Q3 -22 10 -10Z" fill="#5E7A8A"/><circle cx="10" cy="-3" r="3.6" fill="#fff"/><circle cx="11" cy="-3" r="2" fill="#111"/><path d="M14 5Q17 7 20 3" stroke="#1D1D1F" stroke-width="1.6" fill="none"/></g>`);
   c.text(40, 302, 'empty days are food. commit days survive.', 18, t.sub);
   return c.svg(true);
 }
@@ -397,7 +397,7 @@ async function weekday(t) {
   return c.svg(true);
 }
 
-const out = new URL('cards/v5/', here);
+const out = new URL('cards/v6/', here);
 fs.mkdirSync(out, { recursive: true });
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const cards = {
@@ -409,7 +409,7 @@ for (const [name, fn] of Object.entries(cards))
   for (const [mode, t] of Object.entries(themes))
     fs.writeFileSync(new URL(`${name}-${mode}.svg`, out), await fn(t, mode === 'dark'));
 
-const pic = (name, alt, width) => `<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/v5/${name}-dark.svg"><img src="profile/cards/v5/${name}-light.svg" width="${width}" alt="${esc(alt)}"></picture>`;
+const pic = (name, alt, width) => `<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/v6/${name}-dark.svg"><img src="profile/cards/v6/${name}-light.svg" width="${width}" alt="${esc(alt)}"></picture>`;
 const linked = (url, html) => `<a href="${esc(url)}">${html}</a>`;
 const P = cfg.projects.map(p => linked(p.url, pic(`project-${slug(p.name)}`, `${p.name}: ${p.desc}`, '49%')));
 const md = [
