@@ -1,0 +1,43 @@
+{
+  "username": "ahsanKhan-7",
+  "name": "AHSAN",
+  "role": "AI Engineer building LLM apps, RAG and agents",
+  "location": "Islamabad, Pakistan",
+  "about": [
+    { "msg": "building agentic workflows with LangGraph and MCP", "date": "now" },
+    { "msg": "shipped hiring-agent: human-in-the-loop resume screening", "date": "shipped" },
+    { "msg": "shipped xoro-ai: transcripts, summaries and RAG chat", "date": "shipped" },
+    { "msg": "shipped semantic search inside videos", "date": "shipped" },
+    { "msg": "ML with scikit-learn, XGBoost and SHAP", "date": "base" }
+  ],
+  "stack": [
+    { "name": "Python", "icon": "python" },
+    { "name": "LangGraph", "icon": "langgraph" },
+    { "name": "LangChain", "icon": "langchain" },
+    { "name": "MCP", "icon": "modelcontextprotocol" },
+    { "name": "FastAPI", "icon": "fastapi" },
+    { "name": "Flask", "icon": "flask" },
+    { "name": "Docker", "icon": "docker" },
+    { "name": "SQLite", "icon": "sqlite" },
+    { "name": "Actions", "icon": "githubactions" },
+    { "name": "pytest", "icon": "pytest" },
+    { "name": "sklearn", "icon": "scikitlearn" },
+    { "name": "XGBoost", "icon": "xgboost" },
+    { "name": "Gemini", "icon": "googlegemini" },
+    { "name": "Mistral", "icon": "mistralai" },
+    { "name": "Streamlit", "icon": "streamlit" },
+    { "name": "ChromaDB", "icon": "chroma" }
+  ],
+  "projects": [
+    { "name": "hiring-agent", "url": "https://github.com/ahsanKhan-7/hiring-agent", "desc": "Agentic resume screening with human approval, served over MCP and an API", "lang": "Python", "tags": ["LangGraph", "MCP", "FastAPI"] },
+    { "name": "xoro-ai", "url": "https://github.com/ahsanKhan-7/xoro-ai", "desc": "Turns video or audio into transcripts, summaries and a grounded RAG chat", "lang": "Python", "tags": ["Whisper", "LangChain", "ChromaDB"] },
+    { "name": "AI Resume Intelligence", "url": "https://github.com/ahsanKhan-7/-AI-Resume-Intelligence-Candidate-Ranking-Platform", "desc": "Ranks resumes against a job description and shows missing skills", "lang": "Python", "tags": ["SBERT", "XGBoost", "SHAP"] },
+    { "name": "ai-semantic-video-search", "url": "https://github.com/ahsanKhan-7/ai-semantic-video-search", "desc": "Search inside a video in natural language and jump to the moment", "lang": "Python", "tags": ["Whisper", "SBERT", "Streamlit"] }
+  ],
+  "links": [
+    { "label": "GitHub", "url": "https://github.com/ahsanKhan-7", "icon": "github" },
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/ahsan-khan-358a1b1a0/", "icon": "" },
+    { "label": "Email", "url": "mailto:aahsankhaan7@gmail.com", "icon": "gmail" },
+    { "label": "Portfolio", "url": "https://portfolio-bice-six-92.vercel.app", "icon": "vercel" }
+  ]
+}
