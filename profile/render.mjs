@@ -164,6 +164,7 @@ async function languages(t) {
   const col = [t.sq[3], t.sq[4], t.sq[2], t.sq[1], t.sub];
   let n = 0;
   top.forEach(([name], i) => {
+    if (!pct[i]) return;
     for (let q = 0; q < pct[i]; q++, n++) c.sq(32 + (n % 10) * 33, 88 + Math.floor(n / 10) * 33, 28, col[i], 'pop', 0.2 + n * 0.028);
     c.sq(386, 112 + i * 62, 22, col[i]);
     c.text(420, 130 + i * 62, name.slice(0, 16), 19, t.text);
