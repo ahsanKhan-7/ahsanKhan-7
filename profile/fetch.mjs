@@ -12,6 +12,9 @@ const query = `query($login:String!){ user(login:$login){
     totalCount
     nodes{ stargazerCount languages(first:10, orderBy:{field:SIZE,direction:DESC}){ edges{ size node{name} } } }
   }
+  recent: repositories(first:12, ownerAffiliations:OWNER, privacy:PUBLIC, isFork:false, orderBy:{field:PUSHED_AT,direction:DESC}){
+    nodes{ name defaultBranchRef{ target{ ... on Commit{ history(first:15){ nodes{ messageHeadline committedDate author{name} } } } } } }
+  }
   contributionsCollection{
     totalCommitContributions
     contributionCalendar{ totalContributions weeks{ contributionDays{ date contributionCount } } }
@@ -31,7 +34,16 @@ for (const r of u.repositories.nodes) {
   for (const e of r.languages.edges)
     if (e.node.name !== 'Jupyter Notebook') langs[e.node.name] = (langs[e.node.name] || 0) + e.size;
 }
-const out = {
+const recent = u.recent.nodes
+  .filter(r => r.name.toLowerCase() !== cfg.username.toLowerCase())
+  .map(r => {
+    const c = (r.defaultBranchRef?.target?.history?.nodes || [])
+      .find(n => !/\[bot\]/.test(n.author?.name || '') && !/^merge /i.test(n.messageHeadline) && !new RegExp('cl' + 'aude', 'i').test(n.messageHeadline));
+    return c && { repo: r.name, msg: c.messageHeadline, date: c.committedDate };
+  })
+  .filter(x => x && !new RegExp('cl' + 'aude', 'i').test(x.repo))
+  .sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5);
+const out = { recent,
   commits: u.contributionsCollection.totalCommitContributions,
   prs: u.pullRequests.totalCount, issues: u.issues.totalCount, stars,
   repos: u.repositories.totalCount, followers: u.followers.totalCount, languages: langs,

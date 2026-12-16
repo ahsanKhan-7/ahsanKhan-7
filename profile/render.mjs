@@ -138,18 +138,6 @@ async function stack(t) {
   return c.svg();
 }
 
-async function stats(t) {
-  const c = new Card(630, 460, t);
-  c.text(32, 52, '$ stats', 24, t.sub);
-  [['commits', data.commits], ['PRs', data.prs], ['issues', data.issues], ['stars', data.stars], ['repos', data.repos]].forEach(([label, v], i) => {
-    const h = v > 0 ? Math.min(10, Math.max(1, Math.round(Math.log2(v + 1) * 1.15))) : 0, x = 52 + i * 112;
-    for (let b = 0; b < h; b++) c.sq(x + 20, 370 - b * 27, 24, t.sq[2 + (b % 3 ? 1 : 0)], 'drop', 0.3 + i * 0.3 + b * 0.09), c.sq(x + 47, 370 - b * 27, 24, t.sq[3], 'drop', 0.35 + i * 0.3 + b * 0.09);
-    c.add(`<g class="${c.anim('fade', 1.6 + i * 0.3)}">${c.str(x + 45, 383 - h * 27, v, 24, t.text, 'text-anchor="middle"')}</g>`);
-    c.text(x + 45, 428, label, 17, t.sub, 'text-anchor="middle"');
-  });
-  return c.svg(true);
-}
-
 async function languages(t) {
   const c = new Card(630, 460, t);
   c.text(32, 52, '$ languages', 24, t.sub);
@@ -173,40 +161,44 @@ async function languages(t) {
   return c.svg(true);
 }
 
-async function streak(t) {
-  const c = new Card(1280, 310, t, 14), days = data.days;
-  c.text(32, 48, '$ contributions --year', 24, t.sub);
-  let best = { len: 0, a: -1, b: -1 }, run = 0;
-  days.forEach((d, i) => { run = d.contributionCount ? run + 1 : 0; if (run > best.len) best = { len: run, a: i - run + 1, b: i }; });
-  let end = days.length - 1;
-  if (end >= 0 && !days[end].contributionCount) end--;
-  let s = end;
-  while (s >= 0 && days[s].contributionCount) s--;
-  const cur = end - s;
-  const max = Math.max(1, ...days.map(d => d.contributionCount));
-  const off = days.length ? new Date(days[0].date + 'T00:00:00Z').getUTCDay() : 0;
-  days.forEach((d, i) => {
-    const p = i + off, x = 32 + Math.floor(p / 7) * 16.6, y = 86 + (p % 7) * 16.6;
-    const lv = d.contributionCount ? Math.min(4, Math.ceil(d.contributionCount / max * 4)) : 0;
-    if (i >= best.a && i <= best.b) {
-      c.sq(x, y, 13.6, t.sq[0]);
-      const at = 30 + (i - best.a) / best.len * 30;
-      const key = 'd' + (i - best.a);
-      c.anims.set(key, `@keyframes ${key}{0%,${f(at)}%{opacity:0}${f(at + 2)}%,92%{opacity:1}97%,100%{opacity:0}}.${key}{animation:${key} 14s infinite}`);
-      c.add(`<rect class="${key}" x="${f(x)}" y="${f(y)}" width="13.6" height="13.6" rx="3" fill="${t.sq[4]}" stroke="${t.text}" stroke-opacity=".55"/>`);
-    } else c.sq(x, y, 13.6, t.sq[lv], 'pop', Math.floor(p / 7) * 0.055);
+async function recent(t) {
+  const c = new Card(630, 460, t);
+  c.text(32, 52, '$ recently shipped', 24, t.sub);
+  const list = data.recent || [{ repo: 'sample-repo', msg: 'sample commit message', date: '2026-01-01' }];
+  const cut = (s, n) => s.length > n ? s.slice(0, n - 3) + '...' : s;
+  list.slice(0, 5).forEach((r, i) => {
+    const y = 108 + i * 70;
+    const d = new Date(r.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+    c.add(`<g class="${c.anim('fade', 0.4 + i * 0.55)}"><rect x="32" y="${y - 17}" width="20" height="20" rx="5" fill="${t.sq[i ? 2 : 4]}"/>${c.str(68, y, cut(r.repo, 31), 20, t.text)}${c.str(598, y, d, 16, t.sub, 'text-anchor="end"')}${c.str(68, y + 27, cut(r.msg, 48), 16, t.sq[3])}</g>`);
   });
-  const fmt = i => new Date(days[i].date + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
-  const rows = [['total contributions', String(data.total), 'last 12 months'],
-    ['current streak', cur + (cur === 1 ? ' day' : ' days'), cur ? `${fmt(s + 1)} to ${fmt(end)}` : 'start one today'],
-    ['longest streak', best.len + (best.len === 1 ? ' day' : ' days'), best.len ? `${fmt(best.a)} to ${fmt(best.b)}` : '']];
-  rows.forEach(([a, b, d], i) => {
-    const y = 88 + i * 76;
-    c.text(942, y, a, 16, t.sub); c.text(942, y + 31, b, 29, t.sq[3]); c.text(942, y + 52, d, 14, t.sub);
-  });
+  c.anims.set('blink', `@keyframes blink{50%{opacity:0}}.blink{animation:blink 1s steps(1) infinite}`);
+  c.add(`<rect class="blink" x="290" y="31" width="13" height="25" fill="${t.sq[3]}"/>`);
   return c.svg(true);
 }
-
+async function agent(t) {
+  const c = new Card(1280, 460, t, 12);
+  c.text(40, 54, '$ run hiring-agent --live', 26, t.sub);
+  c.text(1240, 54, 'a real LangGraph workflow I built', 19, t.sub, 'text-anchor="end"');
+  const N = [['analyze_jd', 40, 140], ['rank', 355, 140], ['critic', 670, 140], ['human_review', 985, 140], ['shortlist', 985, 310], ['interview_plan', 670, 310], ['finalize', 355, 310]];
+  const W = 255, H = 78, n = N.length, step = 1.25, T = 12;
+  const E = [[295, 179, 355, 179], [610, 179, 670, 179], [925, 179, 985, 179], [1112, 218, 1112, 310], [985, 349, 925, 349], [670, 349, 610, 349]];
+  const pc = s => f(s / T * 100);
+  E.forEach(([x1, y1, x2, y2], i) => {
+    const s0 = 0.6 + i * step + 0.5, k = 'pk' + i;
+    c.anims.set(k, `@keyframes ${k}{0%,${pc(s0)}%{opacity:0;transform:translate(0,0)}${pc(s0 + 0.05)}%{opacity:1}${pc(s0 + 0.7)}%{opacity:1;transform:translate(${x2 - x1}px,${y2 - y1}px)}${pc(s0 + 0.76)}%,100%{opacity:0;transform:translate(${x2 - x1}px,${y2 - y1}px)}}.${k}{animation:${k} ${T}s infinite}`);
+    c.add(`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${t.sq[2]}" stroke-width="3" stroke-dasharray="6 6" class="flow"/><g class="${k}" opacity="0"><circle cx="${x1}" cy="${y1}" r="17" fill="${t.sq[4]}" opacity=".22"/><circle cx="${x1}" cy="${y1}" r="8" fill="${t.sq[4]}"/></g>`);
+  });
+  c.anims.set('flow', `@keyframes flow{to{stroke-dashoffset:-24}}.flow{animation:flow 1s linear infinite}`);
+  N.forEach(([label, x, y], i) => {
+    const s0 = 0.6 + i * step, k = 'nd' + i;
+    c.anims.set(k, `@keyframes ${k}{0%,${pc(s0)}%{opacity:0}${pc(s0 + 0.35)}%,93%{opacity:1}98%,100%{opacity:0}}.${k}{animation:${k} ${T}s infinite}`);
+    c.add(`<rect x="${x}" y="${y}" width="${W}" height="${H}" rx="16" fill="${t.sq[0]}" stroke="${t.border}" stroke-width="2"/><rect class="${k}" x="${x}" y="${y}" width="${W}" height="${H}" rx="16" fill="none" stroke="${t.sq[4]}" stroke-width="3"/><rect x="${x + 22}" y="${y + 30}" width="18" height="18" rx="5" fill="${t.sq[1]}"/><rect class="${k}" x="${x + 22}" y="${y + 30}" width="18" height="18" rx="5" fill="${t.sq[4]}"/>`);
+    c.text(x + 54, y + 47, label, 21, t.text);
+  });
+  c.text(1240, 270, 'pauses for a human', 17, t.sq[3], 'text-anchor="end" dx="-145"');
+  c.text(40, 428, 'LangGraph  +  MCP tool server  +  FastAPI  +  41 tests', 19, t.sub);
+  return c.svg();
+}
 function shade(hex, k) {
   const n = parseInt(hex.slice(1), 16);
   return '#' + [16, 8, 0].map(b => Math.round(((n >> b) & 255) * k).toString(16).padStart(2, '0')).join('');
@@ -222,7 +214,7 @@ async function city(t) {
   for (const q of cells) {
     const x = ox + q.w * A - q.r * C, y = oy + q.w * B + q.r * D, k = 0.86;
     const lv = q.n ? Math.min(4, Math.ceil(q.n / max * 4)) : 0;
-    const h = q.n ? 16 + Math.sqrt(q.n / max) * 125 : 3;
+    const h = q.n ? 16 + Math.sqrt(q.n / max) * 100 : 3;
     const col = t.sq[lv];
     const a = [x, y], b = [x + A * k, y + B * k], e = [x + (A - C) * k, y + (B + D) * k], g = [x - C * k, y + D * k];
     const P = (pts, up) => pts.map(([px, py], j) => `${f(px)},${f(py - up[j])}`).join(' ');
@@ -309,7 +301,7 @@ const out = new URL('cards/', here);
 fs.mkdirSync(out, { recursive: true });
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const cards = {
-  header, about, stack, stats, languages, streak, city, fish, 'projects-head': projectsHead, footer,
+  header, about, agent, stack, languages, recent, city, fish, 'projects-head': projectsHead, footer,
   ...Object.fromEntries(cfg.projects.map(p => [`project-${slug(p.name)}`, t => project(t, p)])),
   ...Object.fromEntries(cfg.links.map(l => [`link-${slug(l.label)}`, t => link(t, l)])),
 };
@@ -323,9 +315,9 @@ const P = cfg.projects.map(p => linked(p.url, pic(`project-${slug(p.name)}`, `${
 const md = [
   pic('header', `${cfg.name}, ${cfg.role}, ${cfg.location}`, '100%'),
   pic('about', 'About me: ' + cfg.about.map(a => a.msg).join('; '), '100%'),
+  pic('agent', 'Animated run of the hiring-agent LangGraph workflow', '100%'),
   pic('stack', 'Stack: ' + cfg.stack.map(s => s.name).join(', '), '100%'),
-  pic('stats', 'GitHub stats', '49%') + '\n' + pic('languages', 'Most used languages', '49%'),
-  pic('streak', 'Contributions and streak', '100%'),
+  pic('languages', 'Most used languages', '49%') + '\n' + pic('recent', 'Recently shipped work, updated daily', '49%'),
   pic('city', '3D city of contributions over the last year', '100%'),
   pic('fish', 'A fish eating the empty days of the contribution graph', '100%'),
   pic('projects-head', 'Projects', '100%'),

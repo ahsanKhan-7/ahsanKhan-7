@@ -7,16 +7,16 @@
 </p>
 
 <p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/agent-dark.svg"><img src="profile/cards/agent-light.svg" width="100%" alt="Animated run of the hiring-agent LangGraph workflow"></picture>
+</p>
+
+<p align="center">
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg"><img src="profile/cards/stack-light.svg" width="100%" alt="Stack: Python, FastAPI, LangGraph, LangChain, MCP, Gemini, Mistral, ChromaDB, PyTorch, SBERT, Whisper, ONNX, sklearn, XGBoost, SHAP, NumPy, pandas, Streamlit, Flask, SQLite, Pydantic, pytest, Docker, Actions"></picture>
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="GitHub stats"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Most used languages"></picture>
-</p>
-
-<p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="Contributions and streak"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/recent-dark.svg"><img src="profile/cards/recent-light.svg" width="49%" alt="Recently shipped work, updated daily"></picture>
 </p>
 
 <p align="center">
