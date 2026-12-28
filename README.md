@@ -1,43 +1,24 @@
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/v9/header-dark.svg"><img src="profile/cards/v9/header-light.svg" width="100%" alt="AHSAN, AI Engineer building LLM apps, RAG and agents, Islamabad, Pakistan"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/v9/header-dark.svg"><img src="profile/cards/v9/header-light.svg" width="100%" alt="AHSAN, Applied AI Engineer: LLM agents, RAG and evaluation, Islamabad, Pakistan"></picture>
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/v9/tiles-dark.svg"><img src="profile/cards/v9/tiles-light.svg" width="100%" alt="Contributions, active days, public repos and pull requests"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/v9/about-dark.svg"><img src="profile/cards/v9/about-light.svg" width="100%" alt="About me: adding evals, tests and CI to every AI project; hiring-agent: LangGraph screening, human approval; xoro-ai: video Q&amp;A with timestamp citations; Brain MRI: found test leakage, reported it; semantic search inside videos; ML with scikit-learn, XGBoost and SHAP"></picture>
 </p>
 
-<p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/v9/focus-dark.svg"><img src="profile/cards/v9/focus-light.svg" width="100%" alt="Focus: AI agents, RAG, ML and vision, backend"></picture>
-</p>
+## Featured work
 
-<p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/v9/about-dark.svg"><img src="profile/cards/v9/about-light.svg" width="100%" alt="About me: building agentic workflows with LangGraph and MCP; shipped hiring-agent: human-in-the-loop resume screening; shipped xoro-ai: transcripts, summaries and RAG chat; shipped Brain MRI Assistant: FastAPI + ONNX, live on Vercel; shipped semantic search inside videos; ML with scikit-learn, XGBoost and SHAP"></picture>
-</p>
+**[hiring-agent](https://github.com/ahsanKhan-7/hiring-agent)**: Resume screening agent in LangGraph with a human approval step, served over MCP and a FastAPI API.<br>
+On a graded set of 3 job descriptions and 24 resumes, ranking reaches NDCG@3 1.000 against 0.761 for TF-IDF alone, and a keyword-stuffed resume drops from rank 2 to rank 5. Scores 1,000 resumes in 220 ms at the median. 71 tests, 95% coverage.
 
-<p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/v9/agent-dark.svg"><img src="profile/cards/v9/agent-light.svg" width="100%" alt="Animated run of the hiring-agent LangGraph workflow"></picture>
-</p>
+**[Brain MRI Assistant](https://github.com/ahsanKhan-7/Brain-tumor)**: MobileNetV2 exported to ONNX behind FastAPI, with a heatmap and a plain-language report, live on Vercel.<br>
+A near-duplicate check found 158 of the 198 held-out test images had a twin in the training set. On the 40 clean images accuracy is 55% (95% CI 40 to 69%), not the 90.4% the leaky split showed. The model card reports both.
+
+**[xoro-ai](https://github.com/ahsanKhan-7/xoro-ai)**: Video or audio to transcript, summary, action items and a chat whose answers cite the moment in the video.<br>
+Fixed a bug where one video's questions could retrieve another video's text. On a 30 question retrieval eval, dense search (MRR 0.894) beat hybrid BM25 plus dense (0.768), so dense became the default.
 
 <p align="center">
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/v9/stack-dark.svg"><img src="profile/cards/v9/stack-light.svg" width="100%" alt="Stack: Python, FastAPI, LangGraph, LangChain, MCP, Gemini, Mistral, ChromaDB, PyTorch, SBERT, Whisper, ONNX, sklearn, XGBoost, SHAP, NumPy, pandas, Streamlit, Flask, SQLite, Pydantic, pytest, Docker, Actions"></picture>
-</p>
-
-<p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/v9/languages-dark.svg"><img src="profile/cards/v9/languages-light.svg" width="49%" alt="Most used languages"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/v9/shipped-dark.svg"><img src="profile/cards/v9/shipped-light.svg" width="49%" alt="Recently shipped work, updated daily"></picture>
-</p>
-
-<p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/v9/activity-dark.svg"><img src="profile/cards/v9/activity-light.svg" width="49%" alt="Contributions per month"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/v9/weekday-dark.svg"><img src="profile/cards/v9/weekday-light.svg" width="49%" alt="Contributions by weekday"></picture>
-</p>
-
-<p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/v9/city-dark.svg"><img src="profile/cards/v9/city-light.svg" width="100%" alt="3D city of contributions over the last year"></picture>
-</p>
-
-<p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/v9/fish-dark.svg"><img src="profile/cards/v9/fish-light.svg" width="100%" alt="A fish eating the empty days of the contribution graph"></picture>
 </p>
 
 <p align="center">
@@ -56,6 +37,11 @@
 
 <p align="center">
 <a href="https://github.com/ahsanKhan-7/Brain-tumor"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/v9/project-brain-mri-assistant-dark.svg"><img src="profile/cards/v9/project-brain-mri-assistant-light.svg" width="49%" alt="Brain MRI Assistant: Classifies brain MRI images with a heatmap and a plain-language report. Live demo"></picture></a>
+</p>
+
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/v9/languages-dark.svg"><img src="profile/cards/v9/languages-light.svg" width="49%" alt="Most used languages"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/v9/shipped-dark.svg"><img src="profile/cards/v9/shipped-light.svg" width="49%" alt="Recently shipped work, updated daily"></picture>
 </p>
 
 <p align="center">
